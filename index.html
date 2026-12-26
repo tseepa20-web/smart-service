@@ -1,48 +1,30 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>Смарт Сервис — Аренда и ремонт электровелосипедов</title>
-  <meta name="description" content="Понедельная аренда электровелосипедов без залога, ремонт электровелосипедов и электросамокатов в Краснодаре на ул. Краеведа Соловьёва, 6к4.">
-
-  <!-- PWA Manifest & Android Theme -->
-  <link rel="manifest" href="./manifest.json">
-  <meta name="theme-color" content="#141517">
-  <meta name="mobile-web-app-capable" content="yes">
-
-  <!-- iOS Safari PWA Support -->
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Смарт Сервис">
-  <link rel="apple-touch-icon" href="./icon-192.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
-
-  <!-- Brand Typography: Montserrat -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0e0f12" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Смарт Сервис — Аренда и ремонт электротранспорта</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
   <style>
     :root {
-      --bg: #141517;
-      --surface: #1C1E22;
-      --surface-2: #25282E;
-      --border: rgba(255, 255, 255, 0.09);
-      --border-strong: rgba(255, 255, 255, 0.16);
-      --text: #FFFFFF;
-      --text-muted: #9FA5B0;
-      --red: #E11D2E;
-      --red-hover: #C41625;
-      --red-soft: rgba(225, 29, 46, 0.15);
-      --green: #22C55E;
-      --green-soft: rgba(34, 197, 94, 0.16);
-      --amber: #F59E0B;
-      --amber-soft: rgba(245, 158, 11, 0.16);
+      --bg: #0e0f12;
+      --surface: #16181e;
+      --surface-2: #1d2028;
+      --border: #282c36;
+      --red: #e5192d;
+      --red-hover: #ff273c;
+      --red-soft: rgba(229, 25, 45, 0.14);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.14);
+      --text: #f8fafc;
+      --muted: #94a3b8;
       --radius: 16px;
-      --nav-height: 68px;
-      --safe-top: env(safe-area-inset-top, 0px);
-      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --nav-height: 70px;
     }
 
     * {
@@ -55,35 +37,37 @@
       padding: 0;
       background: var(--bg);
       color: var(--text);
-      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.45;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
       min-height: 100%;
-      overscroll-behavior-y: none;
+      overflow-x: hidden;
     }
 
-    button, input, textarea, select {
-      font-family: inherit;
+    body {
+      padding-bottom: calc(var(--nav-height) + env(safe-area-inset-bottom, 0px) + 18px);
     }
 
-    /* Header */
-    .app-header {
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+
+    /* HEADER */
+    .header {
       position: sticky;
       top: 0;
-      z-index: 30;
-      background: rgba(20, 21, 23, 0.94);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      z-index: 50;
+      background: rgba(14, 15, 18, 0.94);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      padding: calc(12px + var(--safe-top)) 16px 12px;
+      padding: 12px 0;
     }
 
-    .header-row {
-      max-width: 680px;
-      margin: 0 auto;
+    .header-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .brand {
@@ -91,918 +75,957 @@
       align-items: center;
       gap: 10px;
       min-width: 0;
+      cursor: pointer;
       user-select: none;
     }
 
-    .brand-logo {
-      width: 40px;
-      height: 40px;
-      border-radius: 11px;
-      object-fit: cover;
-      border: 1px solid rgba(225, 29, 46, 0.45);
+    .logo-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #14161b;
+      border: 2px solid var(--red);
+      box-shadow: 0 0 0 3px rgba(229, 25, 45, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 16px;
+      letter-spacing: -0.5px;
+      color: #fff;
       flex-shrink: 0;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+      line-height: 1.1;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .brand-title span {
+      color: var(--red);
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .btn-call {
+      background: var(--red);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      flex-shrink: 0;
+      transition: background 0.15s, transform 0.1s;
+      border: none;
       cursor: pointer;
     }
 
-    .brand-text { min-width: 0; }
-
-    .brand-title {
-      font-size: 16px;
-      font-weight: 900;
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
-      margin: 0;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    .btn-call:active {
+      transform: scale(0.97);
+      background: var(--red-hover);
     }
 
-    .brand-title span { color: var(--red); }
-
-    .brand-sub {
-      font-size: 11px;
-      color: var(--text-muted);
-      margin: 1px 0 0;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .header-call-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 9px 13px;
-      border-radius: 11px;
-      background: var(--red);
-      color: #FFFFFF;
-      text-decoration: none;
-      font-size: 12px;
-      font-weight: 700;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .header-call-btn:active { background: var(--red-hover); }
-
-    /* Container */
-    .container {
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 16px 16px calc(var(--nav-height) + var(--safe-bottom) + 28px);
-    }
-
-    /* Location Pill */
-    .location-strip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+    /* ADDRESS CARD */
+    .address-card {
+      margin-top: 14px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-left: 3px solid var(--red);
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin-bottom: 14px;
-      font-size: 12px;
-    }
-
-    .location-strip strong { display: block; font-size: 12px; color: var(--text); }
-    .location-strip span { color: var(--text-muted); font-size: 11px; }
-
-    .location-map-link {
-      color: var(--red);
-      font-weight: 700;
-      font-size: 12px;
-      text-decoration: none;
-      white-space: nowrap;
-      padding: 6px 9px;
-      background: var(--red-soft);
-      border-radius: 8px;
-    }
-
-    /* Install Banner */
-    .install-banner {
-      display: none;
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      background: linear-gradient(135deg, rgba(225, 29, 46, 0.22), rgba(28, 30, 34, 0.95));
-      border: 1px solid rgba(225, 29, 46, 0.45);
-      border-radius: var(--radius);
-      padding: 12px 14px;
-      margin-bottom: 14px;
     }
 
-    .install-banner.visible { display: flex; }
-    .install-text { font-size: 12px; color: #E5E7EB; }
-    .install-text strong { display: block; font-size: 13px; color: #FFFFFF; margin-bottom: 2px; }
-    .install-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-
-    .btn-install {
-      background: var(--red);
-      color: #FFFFFF;
-      border: none;
-      border-radius: 10px;
-      padding: 8px 12px;
+    .address-main {
       font-weight: 700;
+      font-size: 14px;
+      line-height: 1.3;
+    }
+
+    .address-sub {
       font-size: 12px;
-      cursor: pointer;
+      color: var(--muted);
+      margin-top: 4px;
     }
 
-    .btn-dismiss {
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      font-size: 18px;
-      padding: 4px 6px;
-      cursor: pointer;
+    .btn-map {
+      background: var(--red-soft);
+      color: #ff4d5e;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
-    /* Benefits Strip */
-    .benefits-row {
+    /* CHIPS */
+    .chips-row {
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding-bottom: 4px;
-      margin-bottom: 14px;
+      padding: 12px 0 4px;
       scrollbar-width: none;
     }
+    .chips-row::-webkit-scrollbar { display: none; }
 
-    .benefits-row::-webkit-scrollbar { display: none; }
-
-    .benefit-pill {
-      flex-shrink: 0;
+    .chip {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 7px 11px;
-      font-size: 11px;
-      font-weight: 700;
-      color: #E5E7EB;
+      border-radius: 999px;
+      padding: 8px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      cursor: pointer;
     }
 
-    .benefit-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--red); flex-shrink: 0; }
-    .benefit-dot.green { background: var(--green); }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .dot-green { background: var(--green); }
+    .dot-red { background: var(--red); }
 
-    /* Search */
-    .search-box { position: relative; margin-bottom: 12px; }
+    /* SEARCH */
+    .search-box {
+      margin-top: 10px;
+      position: relative;
+    }
 
-    .search-box input {
+    .search-box svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .search-input {
       width: 100%;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px 12px 40px;
+      border-radius: 14px;
+      padding: 12px 14px 12px 42px;
       color: var(--text);
-      font-size: 14px;
+      font-size: 15px;
       outline: none;
     }
 
-    .search-box input:focus { border-color: var(--red); }
-
-    .search-icon {
-      position: absolute;
-      left: 13px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-muted);
-      pointer-events: none;
-      width: 18px;
-      height: 18px;
+    .search-input:focus {
+      border-color: var(--red);
     }
 
-    /* Bike Cards */
-    .bike-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
-    @media (min-width: 600px) { .bike-grid { grid-template-columns: repeat(2, 1fr); } }
+    /* TABS CONTENT */
+    .tab-view {
+      display: none;
+      padding-top: 12px;
+    }
+
+    .tab-view.active {
+      display: block;
+    }
+
+    /* BIKE CARD */
+    .bike-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 12px;
+    }
 
     .bike-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: 18px;
       overflow: hidden;
-      display: flex;
-      flex-direction: column;
     }
 
-    .bike-media {
+    .bike-visual {
       position: relative;
-      height: 152px;
-      background: radial-gradient(circle at 50% 45%, #272A30 0%, #141517 100%);
+      background: radial-gradient(circle at 50% 45%, #20232d 0%, #12141a 78%);
+      padding: 20px 16px 14px;
+      min-height: 168px;
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
-      border-bottom: 1px solid var(--border);
     }
 
-    .bike-media img { width: 100%; height: 100%; object-fit: cover; }
+    .bike-visual img {
+      max-width: 100%;
+      max-height: 155px;
+      object-fit: contain;
+    }
 
-    .bike-badges {
+    .badge-avail {
       position: absolute;
-      top: 10px;
-      left: 10px;
-      right: 10px;
-      display: flex;
-      justify-content: space-between;
+      top: 12px;
+      left: 12px;
+      display: inline-flex;
       align-items: center;
-      pointer-events: none;
-    }
-
-    .status-pill {
-      font-size: 11px;
+      gap: 6px;
+      font-size: 12px;
       font-weight: 700;
-      padding: 4px 9px;
+      padding: 5px 10px;
       border-radius: 999px;
-      backdrop-filter: blur(8px);
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid rgba(34, 197, 94, 0.28);
     }
 
-    .status-pill.free { background: var(--green-soft); color: #4ADE80; border: 1px solid rgba(74, 222, 128, 0.35); }
-    .status-pill.busy { background: var(--red-soft); color: #FDA4AF; border: 1px solid rgba(225, 29, 46, 0.45); }
+    .badge-avail.off {
+      background: rgba(148, 163, 184, 0.14);
+      color: var(--muted);
+      border-color: rgba(148, 163, 184, 0.25);
+    }
 
-    .nodep-pill {
-      font-size: 10px;
+    .badge-nodeposit {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      font-size: 11px;
       font-weight: 800;
-      text-transform: uppercase;
-      padding: 4px 8px;
+      letter-spacing: 0.4px;
+      padding: 5px 10px;
       border-radius: 8px;
-      background: rgba(20, 21, 23, 0.85);
-      color: #FFFFFF;
-      border: 1px solid var(--border-strong);
+      background: rgba(14, 15, 18, 0.8);
+      border: 1px solid var(--border);
+      color: #e2e8f0;
     }
 
-    .bike-body { padding: 14px; display: flex; flex-direction: column; flex: 1; }
-    .bike-cat { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--red); font-weight: 800; margin-bottom: 3px; }
-    .bike-name { font-size: 17px; font-weight: 900; margin: 0 0 9px; line-height: 1.25; }
+    .bike-body {
+      padding: 14px 16px 16px;
+    }
 
-    .spec-list { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-    .spec-tag { font-size: 11px; font-weight: 600; color: #D4D7DD; background: var(--surface-2); padding: 4px 8px; border-radius: 7px; }
+    .bike-cat {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--red);
+    }
+
+    .bike-name {
+      font-size: 20px;
+      font-weight: 800;
+      margin: 4px 0 10px;
+    }
+
+    .specs-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .spec-pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+    }
+
+    .bike-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+      margin: 0 0 14px;
+    }
 
     .bike-footer {
-      margin-top: auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding-top: 10px;
+      padding-top: 12px;
       border-top: 1px solid var(--border);
     }
 
-    .price-main { font-size: 18px; font-weight: 900; color: var(--text); }
-    .price-unit { font-size: 11px; font-weight: 600; color: var(--text-muted); }
-    .price-alt { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+    .price-main {
+      font-size: 21px;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    .price-unit {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .price-card {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
 
     .btn-primary {
       background: var(--red);
-      color: #FFFFFF;
+      color: #fff;
       border: none;
-      border-radius: 11px;
-      padding: 10px 15px;
-      font-size: 13px;
+      border-radius: 12px;
+      padding: 12px 20px;
+      font-size: 15px;
       font-weight: 700;
       cursor: pointer;
-      white-space: nowrap;
+      transition: background 0.15s, transform 0.1s;
     }
 
-    .btn-primary:active { background: var(--red-hover); }
-    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary:active {
+      transform: scale(0.97);
+      background: var(--red-hover);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
 
     .btn-secondary {
       background: var(--surface-2);
       color: var(--text);
-      border: 1px solid var(--border-strong);
-      border-radius: 11px;
-      padding: 10px 14px;
-      font-size: 13px;
-      font-weight: 700;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 600;
       cursor: pointer;
-      white-space: nowrap;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
 
-    /* Free Kit Box */
-    .kit-box {
+    /* INFO BLOCKS */
+    .info-panel {
+      margin-top: 16px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
-      margin-top: 16px;
+      border-radius: var(--radius);
+      padding: 15px;
     }
 
-    .kit-title {
-      font-size: 12px;
+    .info-panel-title {
+      font-size: 13px;
       font-weight: 800;
+      letter-spacing: 0.4px;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: #4ADE80;
-      margin-bottom: 8px;
+      color: var(--green);
+      margin: 0 0 10px;
     }
 
-    .kit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; font-size: 12px; color: #E5E7EB; }
-    .kit-item { display: flex; align-items: center; gap: 6px; }
-    .kit-check { color: #4ADE80; font-weight: 900; }
+    .info-panel-title.red { color: var(--red); }
 
-    /* Tabs */
-    .tab-section { display: none; }
-    .tab-section.active { display: block; }
+    .kit-list, .rules-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
 
-    .section-title { font-size: 19px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.02em; margin: 2px 0 12px; }
-    .section-sub { font-size: 13px; color: var(--text-muted); margin: -6px 0 14px; }
+    .kit-list li, .rules-list li {
+      font-size: 13.5px;
+      color: #e2e8f0;
+      line-height: 1.4;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
 
-    /* Repair Cards */
-    .repair-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+    .kit-check {
+      color: var(--green);
+      font-weight: 900;
+    }
+
+    .rule-num {
+      color: var(--red);
+      font-weight: 800;
+    }
+
+    /* SECTION HEADING */
+    .section-title {
+      font-size: 20px;
+      font-weight: 900;
+      margin: 4px 0 6px;
+    }
+
+    .section-sub {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin: 0 0 14px;
+      line-height: 1.4;
+    }
+
+    /* REPAIR CARDS */
+    .repair-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
 
     .repair-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: var(--radius);
       padding: 14px;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      flex-direction: column;
+      gap: 8px;
     }
 
-    .repair-info { min-width: 0; }
-    .repair-name { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
-    .repair-desc { font-size: 12px; color: var(--text-muted); }
-    .repair-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
-    .repair-price { font-size: 14px; font-weight: 800; color: var(--red); white-space: nowrap; }
+    .repair-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
 
-    /* Info Cards */
-    .info-card {
+    .repair-title {
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .repair-price {
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--red);
+      white-space: nowrap;
+    }
+
+    .repair-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .repair-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 2px;
+    }
+
+    .repair-tag {
+      font-size: 11px;
+      color: #cbd5e1;
+      background: var(--surface-2);
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    /* FORMS */
+    .form-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 16px;
-      margin-bottom: 14px;
     }
 
-    .info-card h3 { font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em; margin: 0 0 10px; }
-    .rules-list { margin: 0; padding-left: 18px; color: #D4D7DD; font-size: 13px; }
-    .rules-list li { margin-bottom: 8px; }
+    .form-group {
+      margin-bottom: 12px;
+    }
 
-    .discount-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .discount-item { background: var(--surface-2); border: 1px solid var(--border); border-radius: 11px; padding: 10px 6px; text-align: center; }
-    .discount-pct { font-size: 18px; font-weight: 900; color: var(--red); }
-    .discount-days { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
 
-    .contact-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      color: var(--text);
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--red);
+    }
+
+    .form-textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    /* SEGMENTED CONTROL */
+    .seg-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .seg-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 10px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .seg-btn.active {
+      background: var(--red-soft);
+      border-color: var(--red);
+      color: #fff;
+    }
+
+    .weeks-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .week-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 6px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .week-btn.active {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+    }
+
+    .total-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .total-price {
+      font-size: 22px;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .discount-badge {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    /* ORDERS LIST */
+    .order-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+
+    .order-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .order-type {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--red);
+    }
+
+    .order-status {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .order-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .order-meta {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--muted);
+    }
+
+    /* CONTACTS */
+    .contact-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
 
     .contact-btn {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      padding: 12px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 13px;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-    }
-
-    .btn-wa { background: #22C55E; color: #052E16; }
-    .btn-tg { background: #38BDF8; color: #082F49; }
-    .btn-vk { background: #0077FF; color: #FFFFFF; grid-column: span 2; }
-    .btn-map { background: var(--surface-2); color: var(--text); border: 1px solid var(--border-strong); grid-column: span 2; }
-
-    /* Orders */
-    .empty-state {
-      text-align: center;
-      padding: 36px 20px;
-      color: var(--text-muted);
-      font-size: 13px;
-      background: var(--surface);
-      border: 1px dashed var(--border-strong);
-      border-radius: var(--radius);
-    }
-
-    .order-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--red);
-      border-radius: var(--radius);
+      gap: 10px;
       padding: 14px;
-      margin-bottom: 12px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      color: #fff;
+      border: 1px solid var(--border);
+      background: var(--surface);
     }
 
-    .order-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 8px; }
-    .order-id { font-size: 12px; font-weight: 800; color: var(--red); }
-    .order-date-meta { font-size: 11px; color: var(--text-muted); }
-    .order-bike { font-size: 15px; font-weight: 800; margin-bottom: 4px; }
-    .order-details { font-size: 12px; color: #D4D7DD; margin-bottom: 10px; }
-    .order-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid var(--border); gap: 8px; }
+    .contact-btn.red { background: var(--red); border-color: var(--red); }
+    .contact-btn.wa { background: #16a34a; border-color: #16a34a; }
+    .contact-btn.tg { background: #0284c7; border-color: #0284c7; }
 
-    .badge-status {
-      font-size: 11px;
-      font-weight: 800;
-      padding: 4px 9px;
-      border-radius: 8px;
-      display: inline-block;
-    }
-
-    .st-new { background: var(--red-soft); color: #FDA4AF; }
-    .st-progress { background: var(--amber-soft); color: #FCD34D; }
-    .st-done { background: var(--green-soft); color: #4ADE80; }
-    .st-cancelled { background: var(--surface-2); color: var(--text-muted); }
-
-    /* Bottom Navigation */
+    /* BOTTOM NAVIGATION */
     .bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      z-index: 40;
-      background: rgba(20, 21, 23, 0.96);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      z-index: 60;
+      background: rgba(14, 15, 18, 0.96);
+      backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
-      padding-bottom: var(--safe-bottom);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
     }
 
-    .bottom-nav-inner { max-width: 680px; margin: 0 auto; height: var(--nav-height); display: grid; grid-template-columns: repeat(4, 1fr); }
+    .bottom-nav-inner {
+      max-width: 540px;
+      margin: 0 auto;
+      height: var(--nav-height);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
 
     .nav-btn {
-      background: transparent;
+      background: none;
       border: none;
-      color: var(--text-muted);
+      color: var(--muted);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 4px;
-      font-size: 10px;
-      font-weight: 700;
+      font-size: 12px;
+      font-weight: 600;
       cursor: pointer;
       position: relative;
+      padding: 6px 0;
     }
 
-    .nav-btn.active { color: var(--red); }
-    .nav-btn svg { width: 21px; height: 21px; }
+    .nav-btn svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .nav-btn.active {
+      color: var(--red);
+    }
 
     .nav-badge {
       position: absolute;
-      top: 8px;
+      top: 6px;
       right: calc(50% - 20px);
-      background: var(--red);
-      color: #FFFFFF;
-      font-size: 10px;
-      font-weight: 800;
       min-width: 17px;
       height: 17px;
       border-radius: 999px;
+      background: var(--red);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
       display: none;
       align-items: center;
       justify-content: center;
       padding: 0 4px;
     }
 
-    .nav-badge.show { display: inline-flex; }
-
-    /* Modals */
-    .modal-backdrop {
+    /* MODAL */
+    .modal-overlay {
       position: fixed;
       inset: 0;
-      z-index: 60;
-      background: rgba(0, 0, 0, 0.82);
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.72);
       backdrop-filter: blur(4px);
       display: none;
       align-items: flex-end;
       justify-content: center;
     }
 
-    .modal-backdrop.open { display: flex; }
+    .modal-overlay.open {
+      display: flex;
+    }
 
     .modal-sheet {
       width: 100%;
-      max-width: 600px;
-      max-height: 92vh;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
       background: var(--surface);
-      border-top-left-radius: 22px;
-      border-top-right-radius: 22px;
-      border: 1px solid var(--border-strong);
-      border-bottom: none;
+      border-top: 1px solid var(--border);
+      border-radius: 22px 22px 0 0;
+      padding: 18px 16px calc(22px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .modal-head {
       display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      animation: slideUp 0.2s ease-out;
-    }
-
-    .modal-sheet.full-height {
-      max-height: 95vh;
-      height: 95vh;
-    }
-
-    @keyframes slideUp {
-      from { transform: translateY(40px); opacity: 0.5; }
-      to { transform: translateY(0); opacity: 1; }
-    }
-
-    .modal-header {
-      padding: 14px 16px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      flex-shrink: 0;
+      align-items: center;
+      margin-bottom: 14px;
     }
 
-    .modal-title { font-size: 16px; font-weight: 800; margin: 0; }
+    .modal-title {
+      font-size: 18px;
+      font-weight: 900;
+    }
 
     .modal-close {
       background: var(--surface-2);
+      border: 1px solid var(--border);
       color: var(--text);
-      border: none;
       width: 34px;
       height: 34px;
-      border-radius: 10px;
+      border-radius: 50%;
       font-size: 18px;
       cursor: pointer;
     }
 
-    .modal-content {
-      padding: 16px;
-      overflow-y: auto;
-      flex: 1;
-      padding-bottom: calc(24px + var(--safe-bottom));
-    }
-
-    .modal-desc { font-size: 12px; color: #D4D7DD; margin: 0 0 14px; }
-
-    /* Segmented Controls */
-    .seg-row { display: grid; gap: 8px; margin-bottom: 14px; }
-    .seg-row.cols-4 { grid-template-columns: repeat(4, 1fr); }
-    .seg-row.cols-2 { grid-template-columns: repeat(2, 1fr); }
-
-    .seg-btn {
-      background: var(--bg);
-      color: var(--text-muted);
-      border: 1px solid var(--border-strong);
-      border-radius: 11px;
-      padding: 10px 6px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: center;
-    }
-
-    .seg-btn small { display: block; font-size: 10px; font-weight: 600; opacity: 0.85; margin-top: 2px; }
-    .seg-btn.active { background: var(--red); color: #FFFFFF; border-color: var(--red); }
-
-    .field { margin-bottom: 12px; }
-
-    .field label {
-      display: block;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      margin-bottom: 5px;
-    }
-
-    .field input, .field select, .field textarea {
-      width: 100%;
-      background: var(--bg);
-      border: 1px solid var(--border-strong);
-      border-radius: 11px;
-      padding: 11px 12px;
-      color: var(--text);
-      font-size: 14px;
-      outline: none;
-      color-scheme: dark;
-    }
-
-    .field input:focus, .field textarea:focus, .field select:focus { border-color: var(--red); }
-    .field-error { color: #FCA5A5; font-size: 11px; font-weight: 600; margin-top: 4px; display: none; }
-
-    .summary-box {
-      background: var(--bg);
-      border: 1px solid var(--border-strong);
-      border-radius: 14px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
-    }
-
-    .sum-row { display: flex; justify-content: space-between; font-size: 12px; color: #D4D7DD; margin-bottom: 6px; }
-    .sum-row.discount { color: #4ADE80; font-weight: 700; }
-    .sum-row.total { border-top: 1px solid var(--border); padding-top: 8px; margin-top: 8px; margin-bottom: 2px; font-size: 16px; font-weight: 900; color: var(--text); }
-    .sum-note { font-size: 11px; color: #4ADE80; font-weight: 600; }
-
-    .agree-row { display: flex; align-items: flex-start; gap: 9px; font-size: 12px; color: var(--text-muted); margin-bottom: 14px; cursor: pointer; }
-    .agree-row input { width: 18px; height: 18px; margin-top: 1px; accent-color: var(--red); }
-
-    .btn-submit-main {
-      width: 100%;
-      background: var(--red);
-      color: #FFFFFF;
-      border: none;
-      border-radius: 13px;
-      padding: 15px;
-      font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .btn-submit-main:active { background: var(--red-hover); }
-    .btn-submit-main:disabled { opacity: 0.55; }
-
-    .busy-warning {
-      background: var(--red-soft);
-      border: 1px solid rgba(225, 29, 46, 0.45);
-      color: #FECDD3;
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 12px;
-      margin-bottom: 12px;
-    }
-
-    /* Success Screen */
-    .success-box {
-      text-align: center;
-      padding: 20px 10px;
-    }
-
-    .success-icon {
-      width: 64px;
-      height: 64px;
-      border-radius: 50%;
-      background: var(--green-soft);
-      color: #4ADE80;
-      border: 2px solid rgba(74, 222, 128, 0.45);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 32px;
-      font-weight: 900;
-      margin-bottom: 14px;
-    }
-
-    .success-code {
-      display: inline-block;
-      background: var(--bg);
-      border: 1px solid var(--border-strong);
-      border-radius: 10px;
-      padding: 6px 14px;
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--red);
-      margin-bottom: 12px;
-    }
-
-    /* Admin Panel Styles */
-    .admin-toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .admin-filter-row {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      margin-bottom: 12px;
-      scrollbar-width: none;
-    }
-
-    .admin-filter-row::-webkit-scrollbar { display: none; }
-
-    .admin-chip {
-      flex-shrink: 0;
-      background: var(--bg);
-      color: var(--text-muted);
-      border: 1px solid var(--border-strong);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .admin-chip.active { background: var(--red); color: #FFFFFF; border-color: var(--red); }
-
-    .admin-order-card {
-      background: var(--bg);
-      border: 1px solid var(--border-strong);
-      border-radius: 14px;
-      padding: 13px;
-      margin-bottom: 10px;
-    }
-
-    .admin-order-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .admin-bike-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background: var(--bg);
-      border: 1px solid var(--border-strong);
-      border-radius: 14px;
-      padding: 13px;
-      margin-bottom: 10px;
-    }
-
-    .toggle-btn {
-      border: none;
-      border-radius: 10px;
-      padding: 9px 13px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .toggle-btn.on { background: var(--green-soft); color: #4ADE80; border: 1px solid rgba(74, 222, 128, 0.4); }
-    .toggle-btn.off { background: var(--red-soft); color: #FDA4AF; border: 1px solid rgba(225, 29, 46, 0.45); }
-
-    .setup-notice {
-      background: var(--amber-soft);
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      color: #FDE68A;
-      border-radius: 12px;
-      padding: 12px;
-      font-size: 12px;
-      margin-bottom: 14px;
-    }
-
-    /* Toast */
     .toast {
       position: fixed;
+      top: 76px;
       left: 50%;
-      bottom: calc(var(--nav-height) + var(--safe-bottom) + 16px);
-      transform: translateX(-50%) translateY(20px);
-      background: #1C1E22;
-      color: #FFFFFF;
-      border: 1px solid var(--red);
+      transform: translateX(-50%) translateY(-16px);
+      background: #1f2937;
+      border: 1px solid var(--green);
+      color: #fff;
       padding: 10px 16px;
       border-radius: 12px;
-      font-size: 12px;
-      font-weight: 700;
-      z-index: 95;
+      font-size: 13.5px;
+      font-weight: 600;
+      z-index: 150;
       opacity: 0;
       pointer-events: none;
-      transition: all 0.25s ease;
-      max-width: 90vw;
+      transition: all 0.25s;
+      max-width: 90%;
       text-align: center;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
     }
 
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
   </style>
 </head>
 <body>
 
-  <!-- Header -->
-  <header class="app-header">
-    <div class="header-row">
-      <div class="brand" id="secretBrandTrigger">
-        <img class="brand-logo" src="./icon-192.png" alt="Смарт Сервис SS">
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header-inner">
+      <div class="brand" id="brandTapArea" title="Смарт Сервис">
+        <div class="logo-badge">SS</div>
         <div class="brand-text">
-          <h1 class="brand-title">СМАРТ <span>СЕРВИС</span></h1>
-          <p class="brand-sub" id="shopTagline">Аренда и ремонт электротранспорта</p>
+          <div class="brand-title" id="headerTitle">СМАРТ <span>СЕРВИС</span></div>
+          <div class="brand-sub" id="headerTagline">Аренда и ремонт электротранспорта</div>
         </div>
       </div>
-      <a class="header-call-btn" id="headerCallBtn" href="tel:+79892121247">Позвонить</a>
+      <a class="btn-call" id="headerCallBtn" href="tel:+79892121247">Позвонить</a>
     </div>
   </header>
 
   <main class="container">
-    <!-- Address quick strip -->
-    <div class="location-strip">
+    <!-- ADDRESS BANNER -->
+    <div class="address-card">
       <div>
-        <strong id="topAddress">ул. Краеведа Соловьёва, 6к4, 1 этаж</strong>
-        <span id="topHours">Краснодар • Ежедневно 10:00–18:00</span>
+        <div class="address-main" id="addrMain">ул. Краеведа Соловьёва, 6к4, 1 этаж</div>
+        <div class="address-sub" id="addrSub">Краснодар • Ежедневно с 10:00 до 18:00</div>
       </div>
-      <a class="location-map-link" id="topMapLink" target="_blank" rel="noopener">На карте</a>
+      <a class="btn-map" id="addrMapBtn" href="#" target="_blank" rel="noopener">На карте</a>
     </div>
 
-    <!-- Android PWA Install Banner -->
-    <div class="install-banner" id="installBanner">
-      <div class="install-text">
-        <strong>Установите «Смарт Сервис»</strong>
-        Аренда электробайков и запись на ремонт в 1 нажатие.
-      </div>
-      <div class="install-actions">
-        <button class="btn-install" id="btnInstallApp" type="button">Установить</button>
-        <button class="btn-dismiss" id="btnDismissInstall" type="button" aria-label="Закрыть">✕</button>
-      </div>
-    </div>
-
-    <!-- TAB 1: RENTAL CATALOG -->
-    <section class="tab-section active" id="tab-catalog">
-      <div class="benefits-row">
-        <div class="benefit-pill"><span class="benefit-dot green"></span>Без залога</div>
-        <div class="benefit-pill"><span class="benefit-dot"></span>Аренда от 1 недели</div>
-        <div class="benefit-pill"><span class="benefit-dot green"></span>Скидка от 2 недель</div>
+    <!-- TAB 1: АРЕНДА -->
+    <section class="tab-view active" id="tab-rent">
+      <div class="chips-row">
+        <button class="chip" type="button" onclick="openRulesModal()"><span class="dot dot-green"></span>Без залога</button>
+        <button class="chip" type="button" onclick="openRulesModal()"><span class="dot dot-red"></span>Аренда от 1 недели</button>
+        <button class="chip" type="button" onclick="openRulesModal()"><span class="dot dot-green"></span>Скидка от 2 недель</button>
       </div>
 
       <div class="search-box">
-        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="11" cy="11" r="8"></circle>
-          <path d="m21 21-4.35-4.35"></path>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
         </svg>
-        <input type="text" id="searchInput" placeholder="Поиск (Maikaolin, Minako, Wenbox...)">
+        <input class="search-input" id="searchInput" type="search" placeholder="Поиск (Maikaolin, Minako, Wenbox...)" autocomplete="off" />
       </div>
 
-      <div class="bike-grid" id="bikeGrid"></div>
+      <div class="bike-list" id="bikeList"></div>
 
-      <div class="kit-box">
-        <div class="kit-title">Бесплатно входит в стоимость аренды</div>
-        <div class="kit-grid" id="catalogKitGrid"></div>
+      <div class="info-panel">
+        <h3 class="info-panel-title">Бесплатно входит в стоимость аренды</h3>
+        <ul class="kit-list" id="includedKitList"></ul>
+      </div>
+
+      <div class="info-panel">
+        <h3 class="info-panel-title red">Условия аренды</h3>
+        <ul class="rules-list" id="rulesList"></ul>
       </div>
     </section>
 
-    <!-- TAB 2: REPAIR WORKSHOP -->
-    <section class="tab-section" id="tab-repair">
-      <h2 class="section-title">Ремонт и ТО</h2>
-      <p class="section-sub">Мастерская электровелосипедов и электросамокатов на ул. Краеведа Соловьёва, 6к4, 1 этаж.</p>
+    <!-- TAB 2: РЕМОНТ -->
+    <section class="tab-view" id="tab-repair">
+      <h2 class="section-title">Ремонт электротранспорта</h2>
+      <p class="section-sub">Ремонтируем электровелосипеды и электросамокаты любых моделей. Мастерская на ул. Краеведа Соловьёва, 6к4.</p>
+
       <div class="repair-list" id="repairList"></div>
-      <button class="btn-primary" id="openCustomRepairBtn" type="button" style="width:100%; padding:14px; font-size:14px;">
-        Записаться на ремонт / диагностику
-      </button>
+
+      <div class="form-card" id="repairFormCard">
+        <h3 class="section-title" style="font-size:17px; margin-bottom:10px;">Записаться на ремонт</h3>
+        <form id="repairForm">
+          <div class="form-group">
+            <label class="form-label">Тип транспорта</label>
+            <select class="form-select" id="repTransport">
+              <option value="Электровелосипед">Электровелосипед</option>
+              <option value="Электросамокат">Электросамокат</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Модель и проблема</label>
+            <textarea class="form-textarea" id="repIssue" placeholder="Например: Minako Monster, не крутится мотор-колесо или нужно поменять камеру" required></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Ваше имя</label>
+            <input class="form-input" id="repName" type="text" placeholder="Как к вам обращаться" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Телефон</label>
+            <input class="form-input" id="repPhone" type="tel" placeholder="+7 (___) ___-__-__" required />
+          </div>
+          <button class="btn-primary" type="submit" style="width:100%;">Отправить заявку на ремонт</button>
+        </form>
+      </div>
     </section>
 
-    <!-- TAB 3: MY ORDERS -->
-    <section class="tab-section" id="tab-bookings">
-      <h2 class="section-title">Мои заявки</h2>
-      <div id="bookingsList"></div>
+    <!-- TAB 3: ЗАЯВКИ -->
+    <section class="tab-view" id="tab-orders">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h2 class="section-title" style="margin:0;">Мои заявки</h2>
+        <button class="btn-secondary" type="button" style="padding:7px 12px; font-size:12px;" onclick="openAdminModal()">Админ</button>
+      </div>
+      <div id="ordersList"></div>
     </section>
 
-    <!-- TAB 4: CONTACTS & RULES -->
-    <section class="tab-section" id="tab-info">
-      <h2 class="section-title">Условия и контакты</h2>
-
-      <div class="info-card">
-        <h3>Скидки при аренде от 2 недель</h3>
-        <div class="discount-grid" id="infoDiscounts"></div>
+    <!-- TAB 4: КОНТАКТЫ -->
+    <section class="tab-view" id="tab-contacts">
+      <h2 class="section-title">Контакты мастерской</h2>
+      <div class="info-panel" style="margin-top:8px;">
+        <div style="font-weight:800; font-size:16px; margin-bottom:6px;" id="cntShopName">Смарт Сервис</div>
+        <div style="font-size:14px; color:#e2e8f0; margin-bottom:6px;" id="cntAddress"></div>
+        <div style="font-size:13.5px; color:var(--muted); margin-bottom:6px;" id="cntHours"></div>
+        <div style="font-size:15px; font-weight:700; color:var(--red);" id="cntPhone"></div>
       </div>
 
-      <div class="info-card">
-        <h3>Условия аренды</h3>
-        <ul class="rules-list" id="infoRules"></ul>
-      </div>
+      <div class="contact-actions" id="contactActions"></div>
 
-      <div class="info-card">
-        <h3>Мастерская и пункт выдачи</h3>
-        <p style="margin: 0 0 6px; font-size: 14px; font-weight: 700;" id="infoAddress"></p>
-        <p style="margin: 0 0 4px; font-size: 13px; color: var(--text-muted);" id="infoHours"></p>
-        <p style="margin: 0; font-size: 13px; color: var(--text-muted);" id="infoPhone"></p>
-
-        <div class="contact-actions">
-          <a class="contact-btn btn-wa" id="infoWaLink" target="_blank" rel="noopener">WhatsApp</a>
-          <a class="contact-btn btn-tg" id="infoTgLink" target="_blank" rel="noopener">Telegram</a>
-          <a class="contact-btn btn-vk" id="infoVkLink" target="_blank" rel="noopener" style="display:none;">Сообщество ВКонтакте</a>
-          <a class="contact-btn btn-map" id="infoMapLink" target="_blank" rel="noopener">Открыть в Яндекс.Картах</a>
-        </div>
+      <div class="info-panel">
+        <h3 class="info-panel-title">Комплект к каждому велосипеду</h3>
+        <ul class="kit-list" id="cntKitList"></ul>
       </div>
     </section>
   </main>
 
-  <!-- Bottom Navigation -->
-  <nav class="bottom-nav" aria-label="Навигация">
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="bottom-nav">
     <div class="bottom-nav-inner">
-      <button class="nav-btn active" data-tab="catalog" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <button class="nav-btn active" type="button" data-tab="rent">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="5.5" cy="17.5" r="3.5"></circle>
           <circle cx="18.5" cy="17.5" r="3.5"></circle>
           <path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"></path>
         </svg>
         <span>Аренда</span>
       </button>
-
-      <button class="nav-btn" data-tab="repair" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <button class="nav-btn" type="button" data-tab="repair">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
         </svg>
         <span>Ремонт</span>
       </button>
-
-      <button class="nav-btn" data-tab="bookings" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path>
-          <rect x="9" y="3" width="6" height="4" rx="1"></rect>
-          <path d="m9 14 2 2 4-4"></path>
+      <button class="nav-btn" type="button" data-tab="orders">
+        <span class="nav-badge" id="ordersBadge">0</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+          <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
         </svg>
-        <span class="nav-badge" id="bookingsBadge">0</span>
         <span>Заявки</span>
       </button>
-
-      <button class="nav-btn" data-tab="info" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+      <button class="nav-btn" type="button" data-tab="contacts">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
           <circle cx="12" cy="10" r="3"></circle>
         </svg>
         <span>Контакты</span>
@@ -1010,1282 +1033,578 @@
     </div>
   </nav>
 
-  <!-- MODAL 1: WEEKLY E-BIKE RENTAL BOOKING (IN-APP SUBMIT) -->
-  <div class="modal-backdrop" id="bookingModal" role="dialog" aria-modal="true">
+  <!-- MODAL: RENTAL BOOKING -->
+  <div class="modal-overlay" id="rentModal">
     <div class="modal-sheet">
-      <div class="modal-header">
-        <h2 class="modal-title" id="modalBikeTitle">Бронирование</h2>
-        <button class="modal-close" id="closeModalBtn" type="button" aria-label="Закрыть">✕</button>
+      <div class="modal-head">
+        <div class="modal-title" id="rentModalTitle">Аренда</div>
+        <button class="modal-close" type="button" onclick="closeModal('rentModal')">&times;</button>
       </div>
-
-      <div class="modal-content">
-        <div class="busy-warning" id="modalBusyWarning" style="display: none;">
-          Эта модель сейчас занята. Оставьте заявку — сообщим, когда освободится, или предложим свободный байк.
+      <form id="rentForm">
+        <div class="form-group">
+          <label class="form-label">Способ оплаты</label>
+          <div class="seg-row">
+            <button class="seg-btn active" type="button" data-pay="cash" onclick="setPaymentType('cash')">Наличные</button>
+            <button class="seg-btn" type="button" data-pay="card" onclick="setPaymentType('card')">Безнал</button>
+          </div>
         </div>
-
-        <p class="modal-desc" id="modalBikeDesc"></p>
-
-        <div class="field">
-          <label>Срок аренды (понедельно)</label>
-          <div class="seg-row cols-4" id="weeksSelector">
-            <button class="seg-btn active" data-weeks="1" type="button">1 нед.<small>7 дней</small></button>
-            <button class="seg-btn" data-weeks="2" type="button">2 нед.<small>скидка</small></button>
-            <button class="seg-btn" data-weeks="3" type="button">3 нед.<small>скидка</small></button>
-            <button class="seg-btn" data-weeks="4" type="button">4 нед.<small>макс.</small></button>
+        <div class="form-group">
+          <label class="form-label">Срок аренды</label>
+          <div class="weeks-grid" id="weeksGrid">
+            <button class="week-btn active" type="button" data-w="1" onclick="setWeeks(1)">1 нед</button>
+            <button class="week-btn" type="button" data-w="2" onclick="setWeeks(2)">2 нед</button>
+            <button class="week-btn" type="button" data-w="4" onclick="setWeeks(4)">4 нед</button>
+            <button class="week-btn" type="button" data-w="8" onclick="setWeeks(8)">8 нед</button>
           </div>
         </div>
 
-        <div class="field">
-          <label>Способ оплаты</label>
-          <div class="seg-row cols-2" id="paymentSelector">
-            <button class="seg-btn active" data-pay="cash" type="button">Наличные<small id="payCashSub"></small></button>
-            <button class="seg-btn" data-pay="card" type="button">Безнал<small id="payCardSub"></small></button>
+        <div class="total-box">
+          <div>
+            <div style="font-size:12px; color:var(--muted);">Итого к оплате</div>
+            <div class="discount-badge" id="rentDiscountLabel">Без залога • комплект включён</div>
           </div>
+          <div class="total-price" id="rentTotalPrice">0 ₽</div>
         </div>
 
-        <div class="field">
-          <label for="startDate">Дата получения байка</label>
-          <input type="date" id="startDate">
+        <div class="form-group">
+          <label class="form-label">Ваше имя</label>
+          <input class="form-input" id="rentName" type="text" placeholder="Имя" required />
         </div>
-
-        <div class="kit-box" style="margin-top:0; margin-bottom:14px; background: var(--bg);">
-          <div class="kit-title">В комплекте бесплатно</div>
-          <div class="kit-grid" id="modalKitGrid"></div>
+        <div class="form-group">
+          <label class="form-label">Телефон</label>
+          <input class="form-input" id="rentPhone" type="tel" placeholder="+7 (___) ___-__-__" required />
         </div>
-
-        <div class="summary-box" id="priceSummary"></div>
-
-        <div class="field">
-          <label for="clientName">Ваше имя *</label>
-          <input type="text" id="clientName" placeholder="Как к вам обращаться" autocomplete="name">
-          <div class="field-error" id="errName">Введите ваше имя</div>
+        <div class="form-group">
+          <label class="form-label">Комментарий (необязательно)</label>
+          <input class="form-input" id="rentComment" type="text" placeholder="Когда планируете забрать?" />
         </div>
-
-        <div class="field">
-          <label for="clientContact">Номер телефона *</label>
-          <input type="tel" id="clientContact" placeholder="+7 999 000-00-00" autocomplete="tel">
-          <div class="field-error" id="errContact">Укажите номер телефона для связи</div>
-        </div>
-
-        <div class="field">
-          <label for="clientComment">Комментарий</label>
-          <textarea id="clientComment" rows="2" placeholder="Во сколько удобно забрать байк на Краеведа Соловьёва, 6к4"></textarea>
-        </div>
-
-        <label class="agree-row">
-          <input type="checkbox" id="agreeRules" checked>
-          <span>Я ознакомлен(а) с условиями аренды «Смарт Сервис»</span>
-        </label>
-        <div class="field-error" id="errAgree" style="margin-top:-8px; margin-bottom:10px;">Подтвердите согласие с условиями</div>
-
-        <button class="btn-submit-main" id="submitRentalBtn" type="button">Отправить заявку</button>
-      </div>
+        <button class="btn-primary" type="submit" style="width:100%;">Оформить заявку</button>
+      </form>
     </div>
   </div>
 
-  <!-- MODAL 2: REPAIR REQUEST (IN-APP SUBMIT) -->
-  <div class="modal-backdrop" id="repairModal" role="dialog" aria-modal="true">
+  <!-- MODAL: RULES -->
+  <div class="modal-overlay" id="rulesModal">
     <div class="modal-sheet">
-      <div class="modal-header">
-        <h2 class="modal-title">Запись на ремонт</h2>
-        <button class="modal-close" id="closeRepairModalBtn" type="button" aria-label="Закрыть">✕</button>
+      <div class="modal-head">
+        <div class="modal-title">Условия аренды</div>
+        <button class="modal-close" type="button" onclick="closeModal('rulesModal')">&times;</button>
       </div>
-
-      <div class="modal-content">
-        <p class="modal-desc">Мастерская «Смарт Сервис» — ул. Краеведа Соловьёва, 6к4, 1 этаж. Ремонт электровелосипедов и электросамокатов.</p>
-
-        <div class="field">
-          <label for="repairTransport">Тип транспорта</label>
-          <select id="repairTransport">
-            <option value="Электровелосипед">Электровелосипед</option>
-            <option value="Электросамокат">Электросамокат</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label for="repairServiceSelect">Услуга</label>
-          <select id="repairServiceSelect"></select>
-        </div>
-
-        <div class="field">
-          <label for="repairProblem">Модель и описание проблемы</label>
-          <textarea id="repairProblem" rows="2" placeholder="Например: Minako, пробил заднее мотор-колесо / нужна диагностика"></textarea>
-        </div>
-
-        <div class="field">
-          <label for="repairName">Ваше имя *</label>
-          <input type="text" id="repairName" placeholder="Как к вам обращаться">
-          <div class="field-error" id="errRepairName">Введите ваше имя</div>
-        </div>
-
-        <div class="field">
-          <label for="repairContact">Номер телефона *</label>
-          <input type="tel" id="repairContact" placeholder="+7 999 000-00-00">
-          <div class="field-error" id="errRepairContact">Укажите телефон для связи</div>
-        </div>
-
-        <button class="btn-submit-main" id="submitRepairBtn" type="button">Отправить заявку на ремонт</button>
-      </div>
+      <ul class="rules-list" id="modalRulesList" style="margin-bottom:16px;"></ul>
+      <div style="font-size:13px; font-weight:800; color:var(--green); text-transform:uppercase; margin-bottom:8px;">Бесплатно в комплекте:</div>
+      <ul class="kit-list" id="modalKitList"></ul>
     </div>
   </div>
 
-  <!-- MODAL 3: ORDER ACCEPTED CONFIRMATION -->
-  <div class="modal-backdrop" id="successModal" role="dialog" aria-modal="true">
+  <!-- MODAL: ADMIN -->
+  <div class="modal-overlay" id="adminModal">
     <div class="modal-sheet">
-      <div class="modal-header">
-        <h2 class="modal-title">Заявка отправлена</h2>
-        <button class="modal-close" id="closeSuccessBtn" type="button" aria-label="Закрыть">✕</button>
+      <div class="modal-head">
+        <div class="modal-title">Админ-панель</div>
+        <button class="modal-close" type="button" onclick="closeModal('adminModal')">&times;</button>
       </div>
-      <div class="modal-content">
-        <div class="success-box">
-          <div class="success-icon">✓</div>
-          <div class="success-code" id="successCode">#SS-0000</div>
-          <h3 style="margin:0 0 8px; font-size:18px;">Заявка принята!</h3>
-          <p style="margin:0 0 18px; font-size:13px; color:var(--text-muted);" id="successText">
-            Мы получили вашу заявку и скоро свяжемся с вами по указанному телефону.
-          </p>
-          <button class="btn-submit-main" id="doneSuccessBtn" type="button">Отлично</button>
+      <div id="adminPinView">
+        <div class="form-group">
+          <label class="form-label">Введите ПИН-код</label>
+          <input class="form-input" id="adminPinInput" type="password" inputmode="numeric" placeholder="••••" />
         </div>
+        <button class="btn-primary" type="button" style="width:100%;" onclick="checkAdminPin()">Войти</button>
       </div>
-    </div>
-  </div>
-
-  <!-- MODAL 4: HIDDEN ADMIN PANEL (5 TAPS ON SS LOGO) -->
-  <div class="modal-backdrop" id="adminModal" role="dialog" aria-modal="true">
-    <div class="modal-sheet full-height">
-      <div class="modal-header">
-        <h2 class="modal-title">Админ-панель • Смарт Сервис</h2>
-        <button class="modal-close" id="closeAdminBtn" type="button" aria-label="Закрыть">✕</button>
-      </div>
-
-      <div class="modal-content">
-        <!-- Setup Warning if Supabase keys are empty -->
-        <div class="setup-notice" id="adminSetupNotice" style="display:none;">
-          <strong>База Supabase ещё не подключена.</strong><br>
-          Откройте файл <code>config.js</code> на GitHub и вставьте <code>supabaseUrl</code> и <code>supabaseAnonKey</code> из вашего проекта Supabase.
+      <div id="adminContentView" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <span style="font-size:13px; color:var(--muted);" id="adminSyncStatus">Загрузка из Supabase...</span>
+          <button class="btn-secondary" type="button" style="padding:6px 10px; font-size:12px;" onclick="loadAdminOrders()">Обновить</button>
         </div>
-
-        <!-- Admin Login View -->
-        <div id="adminLoginView">
-          <p class="modal-desc">Войдите под вашим аккаунтом администратора (созданным в Supabase → Authentication → Users).</p>
-          <div class="field">
-            <label for="adminEmail">Email администратора</label>
-            <input type="email" id="adminEmail" placeholder="tseepa20@gmail.com" autocomplete="email">
-          </div>
-          <div class="field">
-            <label for="adminPassword">Пароль</label>
-            <input type="password" id="adminPassword" placeholder="Ваш пароль" autocomplete="current-password">
-          </div>
-          <div class="field-error" id="adminLoginErr" style="margin-bottom:10px;">Неверный логин или пароль</div>
-          <button class="btn-submit-main" id="adminLoginBtn" type="button">Войти в админ-панель</button>
-        </div>
-
-        <!-- Admin Dashboard View -->
-        <div id="adminDashView" style="display:none;">
-          <div class="admin-toolbar">
-            <div class="seg-row cols-2" style="margin:0; flex:1;" id="adminTabs">
-              <button class="seg-btn active" data-atab="orders" type="button">Заявки <span id="adminNewCount"></span></button>
-              <button class="seg-btn" data-atab="fleet" type="button">Парк байков</button>
-            </div>
-            <button class="btn-secondary" id="adminRefreshBtn" type="button" style="padding:10px 12px; font-size:12px;">↻</button>
-            <button class="btn-secondary" id="adminLogoutBtn" type="button" style="padding:10px 12px; font-size:12px;">Выйти</button>
-          </div>
-
-          <!-- Admin Sub-Tab 1: Orders -->
-          <div id="adminOrdersPane">
-            <div class="admin-filter-row" id="adminStatusFilters">
-              <button class="admin-chip active" data-filter="all" type="button">Все</button>
-              <button class="admin-chip" data-filter="new" type="button">Новые</button>
-              <button class="admin-chip" data-filter="progress" type="button">В работе</button>
-              <button class="admin-chip" data-filter="done" type="button">Выполнено</button>
-            </div>
-            <div id="adminOrdersList"></div>
-          </div>
-
-          <!-- Admin Sub-Tab 2: Fleet Availability -->
-          <div id="adminFleetPane" style="display:none;">
-            <p class="modal-desc">Переключайте наличие в 1 нажатие — клиенты сразу увидят актуальный статус в каталоге.</p>
-            <div id="adminFleetList"></div>
-          </div>
-        </div>
+        <div id="adminOrdersList"></div>
       </div>
     </div>
   </div>
 
-  <!-- Toast Notification -->
   <div class="toast" id="toast"></div>
 
-  <!-- Config -->
-  <script src="./config.js"></script>
-
-  <!-- App Logic -->
+  <script src="config.js?v=5"></script>
   <script>
     (function () {
-      'use strict';
+      const CFG = window.APP_CONFIG || {};
+      const ORDERS_KEY = "smart_service_orders_v5";
 
-      const CFG = window.APP_CONFIG;
-      const STORAGE_ORDERS_KEY = 'smart_service_orders_v4';
-      const STORAGE_USER_KEY = 'smart_service_user_v4';
-      const STORAGE_ADMIN_TOKEN = 'smart_service_admin_session_v4';
-
-      let searchQuery = '';
-      let selectedBike = null;
-      let selectedWeeks = 1;
-      let selectedPayment = 'cash';
-      let deferredInstallPrompt = null;
-
-      // Admin state
-      let adminSession = null;
-      let adminOrders = [];
-      let adminFilter = 'all';
-      let adminPollTimer = null;
-      let lastKnownOrderId = null;
-
-      // Secret tap counter on SS logo
-      let logoTapCount = 0;
+      let currentBike = null;
+      let currentPay = "cash";
+      let currentWeeks = 1;
+      let logoTaps = 0;
       let logoTapTimer = null;
 
-      function isSupabaseConfigured() {
-        return Boolean(CFG.supabaseUrl && CFG.supabaseUrl.trim() && CFG.supabaseAnonKey && CFG.supabaseAnonKey.trim());
+      function fmtPrice(num) {
+        const s = Number(num || 0).toLocaleString("ru-RU");
+        const cur = CFG.currency || "₽";
+        return CFG.currencyPosition === "before" ? cur + " " + s : s + " " + cur;
       }
 
-      function sbBaseUrl() {
-        return CFG.supabaseUrl.trim().replace(/\/+$/, '');
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(el._t);
+        el._t = setTimeout(() => el.classList.remove("show"), 3200);
       }
 
-      function sbHeaders(useAdminToken) {
-        const token = (useAdminToken && adminSession && adminSession.access_token)
-          ? adminSession.access_token
-          : CFG.supabaseAnonKey.trim();
-        return {
-          'apikey': CFG.supabaseAnonKey.trim(),
-          'Authorization': `Bearer ${token}`,
-          'Content-Type': 'application/json'
-        };
+      function bikeSvg(type) {
+        const basket = type === "courier"
+          ? '<rect x="148" y="28" width="20" height="18" rx="3" fill="none" stroke="#cbd5e1" stroke-width="3"/>'
+          : '';
+        return `
+          <svg width="210" height="115" viewBox="0 0 220 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="110" cy="108" rx="74" ry="7" fill="rgba(0,0,0,0.45)"/>
+            <circle cx="62" cy="80" r="24" stroke="#ffffff" stroke-width="8"/>
+            <circle cx="62" cy="80" r="8" fill="#e5192d"/>
+            <circle cx="158" cy="80" r="24" stroke="#ffffff" stroke-width="8"/>
+            <circle cx="158" cy="80" r="8" fill="#e5192d"/>
+            <path d="M40 48 H115 L142 26 H130 M138 26 L158 80 M115 48 L145 48 L112 78 H62" stroke="#e2e8f0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="92" y="47" width="24" height="32" rx="4" fill="#e5192d"/>
+            <path d="M106 53 L99 64 H105 L102 73 L110 61 H104 L106 53 Z" fill="#ffffff"/>
+            <circle cx="147" cy="40" r="4" fill="#e5192d"/>
+            ${basket}
+          </svg>
+        `;
       }
 
-      async function sbRefreshSessionIfNeeded() {
-        if (!adminSession || !adminSession.refresh_token || !isSupabaseConfigured()) return false;
-        const now = Math.floor(Date.now() / 1000);
-        if (adminSession.expires_at && adminSession.expires_at - 60 > now) return true;
+      // --- NAVIGATION ---
+      function switchTab(tabName) {
+        document.querySelectorAll(".tab-view").forEach(v => v.classList.remove("active"));
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+        const view = document.getElementById("tab-" + tabName);
+        const btn = document.querySelector('.nav-btn[data-tab="' + tabName + '"]');
+        if (view) view.classList.add("active");
+        if (btn) btn.classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        if (tabName === "orders") renderLocalOrders();
+      }
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      // --- INIT STATIC CONTENT ---
+      function initHeaderAndInfo() {
+        const nameParts = (CFG.shopName || "Смарт Сервис").split(" ");
+        if (nameParts.length >= 2) {
+          document.getElementById("headerTitle").innerHTML =
+            nameParts[0] + " <span>" + nameParts.slice(1).join(" ") + "</span>";
+        } else {
+          document.getElementById("headerTitle").textContent = CFG.shopName || "Смарт Сервис";
+        }
+        document.getElementById("headerTagline").textContent = CFG.shopTagline || "";
+        document.getElementById("headerCallBtn").href = "tel:" + (CFG.phoneRaw || "+79892121247");
+
+        document.getElementById("addrMain").textContent = CFG.address || "ул. Краеведа Соловьёва, 6к4, 1 этаж";
+        document.getElementById("addrSub").textContent = (CFG.city || "Краснодар") + " • " + (CFG.workingHours || "Ежедневно с 10:00 до 18:00");
+        document.getElementById("addrMapBtn").href = CFG.mapUrl || "#";
+
+        // Included kit & rules
+        const kitHtml = (CFG.includedKit || []).map(item => `<li><span class="kit-check">✓</span><span>${item}</span></li>`).join("");
+        const rulesHtml = (CFG.rules || []).map((r, i) => `<li><span class="rule-num">${i + 1}.</span><span>${r}</span></li>`).join("");
+        document.getElementById("includedKitList").innerHTML = kitHtml;
+        document.getElementById("rulesList").innerHTML = rulesHtml;
+        document.getElementById("modalKitList").innerHTML = kitHtml;
+        document.getElementById("modalRulesList").innerHTML = rulesHtml;
+        document.getElementById("cntKitList").innerHTML = kitHtml;
+
+        // Contacts tab
+        document.getElementById("cntShopName").textContent = CFG.shopName || "Смарт Сервис";
+        document.getElementById("cntAddress").textContent = CFG.fullAddress || CFG.address || "";
+        document.getElementById("cntHours").textContent = CFG.workingHours || "";
+        document.getElementById("cntPhone").textContent = CFG.phoneDisplay || "";
+
+        const actions = [];
+        if (CFG.phoneRaw) {
+          actions.push(`<a class="contact-btn red" href="tel:${CFG.phoneRaw}">Позвонить: ${CFG.phoneDisplay || CFG.phoneRaw}</a>`);
+        }
+        if (CFG.whatsappNumber) {
+          actions.push(`<a class="contact-btn wa" href="https://wa.me/${CFG.whatsappNumber}" target="_blank" rel="noopener">Написать в WhatsApp</a>`);
+        }
+        if (CFG.telegramTarget) {
+          const tgClean = String(CFG.telegramTarget).replace(/^@/, "");
+          actions.push(`<a class="contact-btn tg" href="https://t.me/${tgClean}" target="_blank" rel="noopener">Написать в Telegram</a>`);
+        }
+        if (CFG.vkUrl) {
+          actions.push(`<a class="contact-btn" href="${CFG.vkUrl}" target="_blank" rel="noopener">Группа ВКонтакте</a>`);
+        }
+        if (CFG.mapUrl) {
+          actions.push(`<a class="contact-btn" href="${CFG.mapUrl}" target="_blank" rel="noopener">Открыть на Яндекс Картах</a>`);
+        }
+        document.getElementById("contactActions").innerHTML = actions.join("");
+      }
+
+      // --- RENDER BIKES ---
+      function renderBikes(query) {
+        const list = document.getElementById("bikeList");
+        const q = (query || "").trim().toLowerCase();
+        const bikes = (CFG.bikes || []).filter(b => {
+          if (!q) return true;
+          const hay = [b.name, b.category, b.description, ...(b.specs || [])].join(" ").toLowerCase();
+          return hay.includes(q);
+        });
+
+        if (!bikes.length) {
+          list.innerHTML = `<div class="empty-state">По запросу «${q}» ничего не найдено</div>`;
+          return;
+        }
+
+        list.innerHTML = bikes.map(bike => {
+          const avail = bike.available !== false;
+          const visual = bike.image
+            ? `<img src="${bike.image}" alt="${bike.name}" />`
+            : bikeSvg(bike.silhouette);
+          const specs = (bike.specs || []).map(s => `<span class="spec-pill">${s}</span>`).join("");
+
+          return `
+            <article class="bike-card">
+              <div class="bike-visual">
+                <span class="badge-avail ${avail ? "" : "off"}">
+                  <span class="dot ${avail ? "dot-green" : ""}" style="${avail ? "" : "background:#94a3b8"}"></span>
+                  ${avail ? "В наличии" : "Нет в наличии"}
+                </span>
+                <span class="badge-nodeposit">БЕЗ ЗАЛОГА</span>
+                ${visual}
+              </div>
+              <div class="bike-body">
+                <div class="bike-cat">${bike.category || ""}</div>
+                <div class="bike-name">${bike.name}</div>
+                <div class="specs-grid">${specs}</div>
+                <p class="bike-desc">${bike.description || ""}</p>
+                <div class="bike-footer">
+                  <div>
+                    <div class="price-main">${fmtPrice(bike.priceCashWeek)} <span class="price-unit">/ нед (нал)</span></div>
+                    <div class="price-card">Безнал: ${fmtPrice(bike.priceCardWeek)} / нед</div>
+                  </div>
+                  <button class="btn-primary" type="button" ${avail ? "" : "disabled"} onclick="openRentModal('${bike.id}')">
+                    ${avail ? "Арендовать" : "Занят"}
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      document.getElementById("searchInput").addEventListener("input", e => renderBikes(e.target.value));
+
+      // --- RENDER REPAIRS ---
+      function renderRepairs() {
+        const list = document.getElementById("repairList");
+        const items = CFG.repairs || [];
+        list.innerHTML = items.map(r => `
+          <div class="repair-card">
+            <div class="repair-top">
+              <div class="repair-title">${r.title}</div>
+              <div class="repair-price">${r.price}</div>
+            </div>
+            <div class="repair-desc">${r.desc}</div>
+            <div class="repair-bottom">
+              <span class="repair-tag">${r.tag || "Сервис"}</span>
+              <button class="btn-secondary" type="button" style="padding:7px 12px; font-size:13px;" onclick="selectRepair('${r.title.replace(/'/g, "\\'")}')">Выбрать</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      window.selectRepair = function (title) {
+        const area = document.getElementById("repIssue");
+        area.value = title + ": ";
+        area.focus();
+        document.getElementById("repairFormCard").scrollIntoView({ behavior: "smooth" });
+      };
+
+      // --- MODALS ---
+      window.openRulesModal = function () {
+        document.getElementById("rulesModal").classList.add("open");
+      };
+
+      window.closeModal = function (id) {
+        document.getElementById(id).classList.remove("open");
+      };
+
+      document.querySelectorAll(".modal-overlay").forEach(overlay => {
+        overlay.addEventListener("click", e => {
+          if (e.target === overlay) overlay.classList.remove("open");
+        });
+      });
+
+      window.openRentModal = function (bikeId) {
+        currentBike = (CFG.bikes || []).find(b => b.id === bikeId);
+        if (!currentBike) return;
+        currentPay = "cash";
+        currentWeeks = 1;
+        document.getElementById("rentModalTitle").textContent = currentBike.name;
+        updatePaymentButtons();
+        updateWeekButtons();
+        recalcRentTotal();
+        document.getElementById("rentModal").classList.add("open");
+      };
+
+      window.setPaymentType = function (type) {
+        currentPay = type;
+        updatePaymentButtons();
+        recalcRentTotal();
+      };
+
+      window.setWeeks = function (w) {
+        currentWeeks = w;
+        updateWeekButtons();
+        recalcRentTotal();
+      };
+
+      function updatePaymentButtons() {
+        document.querySelectorAll("#rentModal .seg-btn").forEach(b => {
+          b.classList.toggle("active", b.dataset.pay === currentPay);
+        });
+      }
+
+      function updateWeekButtons() {
+        document.querySelectorAll("#weeksGrid .week-btn").forEach(b => {
+          b.classList.toggle("active", Number(b.dataset.w) === currentWeeks);
+        });
+      }
+
+      function calcRentSummary() {
+        if (!currentBike) return { total: 0, discount: 0, label: "" };
+        const weekPrice = currentPay === "cash" ? currentBike.priceCashWeek : currentBike.priceCardWeek;
+        let discount = 0;
+        let label = "Без залога • комплект включён";
+        const sorted = [...(CFG.discounts || [])].sort((a, b) => b.minWeeks - a.minWeeks);
+        for (const d of sorted) {
+          if (currentWeeks >= d.minWeeks) {
+            discount = d.percent;
+            label = "Скидка " + d.percent + "% (" + d.label + ")";
+            break;
+          }
+        }
+        const raw = weekPrice * currentWeeks;
+        const total = Math.round(raw * (1 - discount / 100));
+        return { total, discount, label };
+      }
+
+      function recalcRentTotal() {
+        const res = calcRentSummary();
+        document.getElementById("rentTotalPrice").textContent = fmtPrice(res.total);
+        document.getElementById("rentDiscountLabel").textContent = res.label;
+      }
+
+      // --- SUPABASE REST API ---
+      async function sendToSupabase(order) {
+        if (!CFG.supabaseUrl || !CFG.supabaseAnonKey) return false;
         try {
-          const res = await fetch(`${sbBaseUrl()}/auth/v1/token?grant_type=refresh_token`, {
-            method: 'POST',
+          const url = CFG.supabaseUrl.replace(/\/+$/, "") + "/rest/v1/orders";
+          const res = await fetch(url, {
+            method: "POST",
             headers: {
-              'apikey': CFG.supabaseAnonKey.trim(),
-              'Content-Type': 'application/json'
+              "Content-Type": "application/json",
+              "apikey": CFG.supabaseAnonKey,
+              "Authorization": "Bearer " + CFG.supabaseAnonKey,
+              "Prefer": "return=minimal"
             },
-            body: JSON.stringify({ refresh_token: adminSession.refresh_token })
+            body: JSON.stringify({
+              type: order.type,
+              title: order.title,
+              customer_name: order.name,
+              customer_phone: order.phone,
+              details: order.details,
+              total_price: order.total || 0,
+              status: "Новая"
+            })
           });
-          if (!res.ok) return false;
-          const data = await res.json();
-          adminSession = {
-            access_token: data.access_token,
-            refresh_token: data.refresh_token,
-            expires_at: Math.floor(Date.now() / 1000) + (data.expires_in || 3600)
-          };
-          localStorage.setItem(STORAGE_ADMIN_TOKEN, JSON.stringify(adminSession));
-          return true;
-        } catch (e) {
+          return res.ok;
+        } catch (err) {
           return false;
         }
       }
 
-      function esc(str) {
-        return String(str || '')
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
-      }
-
-      function formatPrice(amount) {
-        const formatted = Math.round(amount).toLocaleString('ru-RU');
-        return CFG.currencyPosition === 'before'
-          ? `${CFG.currency}${formatted}`
-          : `${formatted} ${CFG.currency}`;
-      }
-
-      function pluralWeeks(n) {
-        if (n === 1) return '1 неделя';
-        if (n >= 2 && n <= 4) return `${n} недели`;
-        return `${n} недель`;
-      }
-
-      let toastTimer = null;
-      function showToast(msg) {
-        const el = document.getElementById('toast');
-        el.textContent = msg;
-        el.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
-      }
-
-      function toLocalISODate(date) {
-        const y = date.getFullYear();
-        const m = String(date.getMonth() + 1).padStart(2, '0');
-        const d = String(date.getDate()).padStart(2, '0');
-        return `${y}-${m}-${d}`;
-      }
-
-      function addDays(isoDate, days) {
-        const parts = isoDate.split('-').map(Number);
-        const d = new Date(parts[0], parts[1] - 1, parts[2]);
-        d.setDate(d.getDate() + days);
-        return toLocalISODate(d);
-      }
-
-      function formatRuDate(iso) {
-        const [y, m, d] = iso.split('-');
-        return `${d}.${m}.${y}`;
-      }
-
-      function cleanPhoneDigits(str) {
-        let digits = String(str || '').replace(/\D/g, '');
-        if (digits.length === 11 && digits.startsWith('8')) digits = '7' + digits.slice(1);
-        return digits;
-      }
-
-      function getTelegramUrl() {
-        const target = String(CFG.telegramTarget || '').replace(/^@/, '').trim();
-        return `https://t.me/${target}`;
-      }
-
-      function getWhatsappUrl(phone) {
-        const num = cleanPhoneDigits(phone || CFG.whatsappNumber);
-        return `https://wa.me/${num}`;
-      }
-
-      function getBikeSvg(silhouette) {
-        const red = '#E11D2E';
-        if (silhouette === 'fatbike') {
-          return `
-            <svg viewBox="0 0 280 140" width="224" height="112" fill="none">
-              <ellipse cx="140" cy="122" rx="102" ry="9" fill="rgba(0,0,0,0.5)"/>
-              <circle cx="72" cy="92" r="25" stroke="#FFFFFF" stroke-width="9"/>
-              <circle cx="72" cy="92" r="7" fill="${red}"/>
-              <circle cx="208" cy="92" r="25" stroke="#FFFFFF" stroke-width="9"/>
-              <circle cx="208" cy="92" r="7" fill="${red}"/>
-              <rect x="44" y="53" width="52" height="9" rx="3" fill="#9FA5B0"/>
-              <path d="M72 92 L126 92 L180 46 L208 92" stroke="#D4D7DD" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-              <rect x="114" y="60" width="20" height="30" rx="4" fill="${red}"/>
-              <rect x="138" y="66" width="20" height="24" rx="4" fill="#25282E" stroke="${red}" stroke-width="2.5"/>
-              <path d="M98 52 L140 52" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
-              <path d="M170 30 L194 28" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
-              <path d="M180 30 L184 48" stroke="#D4D7DD" stroke-width="5" stroke-linecap="round"/>
-              <circle cx="196" cy="52" r="5" fill="${red}"/>
-            </svg>`;
-        }
-        if (silhouette === 'monster') {
-          return `
-            <svg viewBox="0 0 280 140" width="224" height="112" fill="none">
-              <ellipse cx="140" cy="122" rx="104" ry="9" fill="rgba(0,0,0,0.5)"/>
-              <circle cx="72" cy="94" r="24" stroke="#FFFFFF" stroke-width="8"/>
-              <circle cx="72" cy="94" r="8" fill="${red}"/>
-              <circle cx="206" cy="94" r="24" stroke="#FFFFFF" stroke-width="8"/>
-              <circle cx="206" cy="94" r="8" fill="${red}"/>
-              <rect x="44" y="54" width="52" height="10" rx="3" fill="#9FA5B0"/>
-              <path d="M72 94 L126 94 L180 44 L206 94" stroke="#D4D7DD" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-              <rect x="116" y="56" width="28" height="36" rx="5" fill="${red}"/>
-              <path d="M130 64 L125 74 L132 74 L127 84" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M98 54 L142 54" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
-              <path d="M170 30 L190 30" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
-              <path d="M178 30 L182 48" stroke="#D4D7DD" stroke-width="5" stroke-linecap="round"/>
-              <circle cx="195" cy="52" r="5" fill="${red}"/>
-            </svg>`;
-        }
-        return `
-          <svg viewBox="0 0 280 140" width="224" height="112" fill="none">
-            <ellipse cx="140" cy="122" rx="102" ry="9" fill="rgba(0,0,0,0.5)"/>
-            <circle cx="74" cy="95" r="22" stroke="#FFFFFF" stroke-width="7"/>
-            <circle cx="74" cy="95" r="7" fill="${red}"/>
-            <circle cx="204" cy="95" r="22" stroke="#FFFFFF" stroke-width="7"/>
-            <circle cx="204" cy="95" r="7" fill="${red}"/>
-            <rect x="46" y="56" width="46" height="8" rx="3" fill="#9FA5B0"/>
-            <rect x="192" y="42" width="26" height="20" rx="3" stroke="#9FA5B0" stroke-width="3"/>
-            <path d="M74 95 L128 95 L178 50 L204 95" stroke="#D4D7DD" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-            <rect x="116" y="60" width="22" height="33" rx="4" fill="${red}"/>
-            <path d="M102 54 L138 54" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
-            <path d="M168 32 L188 32" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
-            <path d="M176 32 L180 54" stroke="#D4D7DD" stroke-width="5" stroke-linecap="round"/>
-            <path d="M128 67 L123 76 L130 76 L125 85" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>`;
-      }
-
-      // Sync live bike availability from Supabase
-      async function syncLiveBikeAvailability() {
-        if (!isSupabaseConfigured()) return;
+      function getLocalOrders() {
         try {
-          const res = await fetch(`${sbBaseUrl()}/rest/v1/bike_status?select=bike_id,available`, {
-            headers: sbHeaders(false)
-          });
-          if (!res.ok) return;
-          const rows = await res.json();
-          if (Array.isArray(rows)) {
-            rows.forEach(row => {
-              const bike = CFG.bikes.find(b => b.id === row.bike_id);
-              if (bike) bike.available = Boolean(row.available);
-            });
-            renderCatalog();
-          }
-        } catch (e) {}
-      }
-
-      // Send order directly to Supabase (in-app, no social redirect!)
-      async function sendOrderToCloud(payload) {
-        if (!isSupabaseConfigured()) {
-          return { ok: true, mode: 'local' };
-        }
-        try {
-          const res = await fetch(`${sbBaseUrl()}/rest/v1/orders`, {
-            method: 'POST',
-            headers: { ...sbHeaders(false), 'Prefer': 'return=minimal' },
-            body: JSON.stringify(payload)
-          });
-          if (!res.ok) {
-            return { ok: false, error: `HTTP ${res.status}` };
-          }
-          return { ok: true, mode: 'cloud' };
+          return JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]");
         } catch (e) {
-          return { ok: false, error: 'Нет соединения с сервером' };
+          return [];
         }
       }
 
-      function renderKitInto(elId) {
-        document.getElementById(elId).innerHTML = CFG.includedKit
-          .map(item => `<div class="kit-item"><span class="kit-check">✓</span><span>${esc(item)}</span></div>`)
-          .join('');
+      function saveLocalOrder(order) {
+        const list = getLocalOrders();
+        list.unshift(order);
+        localStorage.setItem(ORDERS_KEY, JSON.stringify(list));
+        updateOrdersBadge();
       }
 
-      function initStaticContent() {
-        document.title = `${CFG.shopName} — ${CFG.shopTagline}`;
-        document.getElementById('shopTagline').textContent = CFG.shopTagline;
-        document.getElementById('headerCallBtn').href = `tel:${CFG.phoneRaw}`;
-
-        document.getElementById('topAddress').textContent = CFG.address.replace(/^г\.\s*Краснодар,\s*/i, '');
-        document.getElementById('topHours').textContent = `${CFG.city} • ${CFG.workingHours}`;
-        document.getElementById('topMapLink').href = CFG.mapUrl;
-
-        renderKitInto('catalogKitGrid');
-        renderKitInto('modalKitGrid');
-
-        const sortedAsc = [...CFG.discounts].sort((a, b) => a.minWeeks - b.minWeeks);
-        document.getElementById('infoDiscounts').innerHTML = sortedAsc.map(d => `
-          <div class="discount-item">
-            <div class="discount-pct">−${d.percent}%</div>
-            <div class="discount-days">от ${d.minWeeks} нед.</div>
-          </div>
-        `).join('');
-
-        document.getElementById('infoRules').innerHTML = CFG.rules
-          .map(rule => `<li>${esc(rule)}</li>`)
-          .join('');
-
-        document.getElementById('infoAddress').textContent = CFG.address;
-        document.getElementById('infoHours').textContent = `График: ${CFG.workingHours}`;
-        document.getElementById('infoPhone').textContent = `Телефон: ${CFG.phoneDisplay}`;
-        document.getElementById('infoWaLink').href = getWhatsappUrl();
-        document.getElementById('infoTgLink').href = getTelegramUrl();
-        document.getElementById('infoMapLink').href = CFG.mapUrl;
-
-        const vkBtn = document.getElementById('infoVkLink');
-        if (CFG.vkUrl && CFG.vkUrl.trim()) {
-          vkBtn.href = CFG.vkUrl.trim();
-          vkBtn.style.display = 'flex';
-        } else {
-          vkBtn.style.display = 'none';
-        }
+      function updateOrdersBadge() {
+        const count = getLocalOrders().length;
+        const badge = document.getElementById("ordersBadge");
+        badge.textContent = count;
+        badge.style.display = count > 0 ? "flex" : "none";
       }
 
-      function renderCatalog() {
-        const q = searchQuery.trim().toLowerCase();
-        const filtered = CFG.bikes.filter(bike => {
-          if (!q) return true;
-          const hay = `${bike.name} ${bike.category} ${bike.specs.join(' ')} ${bike.description}`.toLowerCase();
-          return hay.includes(q);
-        });
-
-        const grid = document.getElementById('bikeGrid');
-        if (filtered.length === 0) {
-          grid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">По вашему запросу ничего не найдено.</div>`;
-          return;
-        }
-
-        grid.innerHTML = filtered.map(bike => `
-          <article class="bike-card">
-            <div class="bike-media">
-              ${bike.image
-                ? `<img src="${esc(bike.image)}" alt="${esc(bike.name)}" loading="lazy" onerror="this.style.display='none'">`
-                : getBikeSvg(bike.silhouette)
-              }
-              <div class="bike-badges">
-                <span class="status-pill ${bike.available ? 'free' : 'busy'}">
-                  ${bike.available ? '● В наличии' : '● Занят'}
-                </span>
-                <span class="nodep-pill">Без залога</span>
-              </div>
-            </div>
-            <div class="bike-body">
-              <div class="bike-cat">${esc(bike.category)}</div>
-              <h3 class="bike-name">${esc(bike.name)}</h3>
-              <div class="spec-list">
-                ${bike.specs.map(s => `<span class="spec-tag">${esc(s)}</span>`).join('')}
-              </div>
-              <div class="bike-footer">
-                <div>
-                  <div class="price-main">${formatPrice(bike.priceCashWeek)} <span class="price-unit">/ нед (нал)</span></div>
-                  <div class="price-alt">Безнал: ${formatPrice(bike.priceCardWeek)} / нед</div>
-                </div>
-                <button class="${bike.available ? 'btn-primary' : 'btn-secondary'}" data-book="${esc(bike.id)}" type="button">
-                  ${bike.available ? 'Арендовать' : 'Уточнить'}
-                </button>
-              </div>
-            </div>
-          </article>
-        `).join('');
-
-        grid.querySelectorAll('[data-book]').forEach(btn => {
-          btn.addEventListener('click', () => openBookingModal(btn.dataset.book));
-        });
-      }
-
-      function renderRepairTab() {
-        const list = document.getElementById('repairList');
-        list.innerHTML = CFG.repairServices.map(srv => `
-          <div class="repair-card">
-            <div class="repair-info">
-              <div class="repair-name">${esc(srv.name)}</div>
-              <div class="repair-desc">${esc(srv.desc)}</div>
-            </div>
-            <div class="repair-right">
-              <div class="repair-price">${esc(srv.priceText)}</div>
-              <button class="btn-secondary" style="padding:7px 11px; font-size:11px;" data-repair="${esc(srv.id)}" type="button">
-                Записаться
-              </button>
-            </div>
-          </div>
-        `).join('');
-
-        list.querySelectorAll('[data-repair]').forEach(btn => {
-          btn.addEventListener('click', () => openRepairModal(btn.dataset.repair));
-        });
-
-        const select = document.getElementById('repairServiceSelect');
-        select.innerHTML = CFG.repairServices
-          .map(s => `<option value="${esc(s.name)}">${esc(s.name)} (${esc(s.priceText)})</option>`)
-          .join('') + '<option value="Другая поломка">Другая поломка / консультация</option>';
-      }
-
-      function calculateBooking() {
-        const startVal = document.getElementById('startDate').value;
-        const endVal = addDays(startVal, selectedWeeks * 7);
-        const weekRate = selectedPayment === 'cash' ? selectedBike.priceCashWeek : selectedBike.priceCardWeek;
-        const baseTotal = weekRate * selectedWeeks;
-
-        const sortedDesc = [...CFG.discounts].sort((a, b) => b.minWeeks - a.minWeeks);
-        const discountTier = sortedDesc.find(d => selectedWeeks >= d.minWeeks) || null;
-        const discountAmount = discountTier ? Math.round(baseTotal * (discountTier.percent / 100)) : 0;
-
-        return {
-          startVal,
-          endVal,
-          weeks: selectedWeeks,
-          paymentLabel: selectedPayment === 'cash' ? 'Наличные' : 'Безнал',
-          weekRate,
-          baseTotal,
-          discountTier,
-          discountAmount,
-          finalTotal: baseTotal - discountAmount
-        };
-      }
-
-      function renderPriceSummary() {
-        if (!selectedBike) return;
-        const calc = calculateBooking();
-        const box = document.getElementById('priceSummary');
-
-        let html = `
-          <div class="sum-row">
-            <span>Период</span>
-            <span>${formatRuDate(calc.startVal)} — ${formatRuDate(calc.endVal)}</span>
-          </div>
-          <div class="sum-row">
-            <span>${pluralWeeks(calc.weeks)} × ${formatPrice(calc.weekRate)} (${calc.paymentLabel})</span>
-            <span>${formatPrice(calc.baseTotal)}</span>
-          </div>
-        `;
-
-        if (calc.discountTier) {
-          html += `
-            <div class="sum-row discount">
-              <span>Скидка ${calc.discountTier.percent}% (${esc(calc.discountTier.label)})</span>
-              <span>−${formatPrice(calc.discountAmount)}</span>
-            </div>
-          `;
-        }
-
-        html += `
-          <div class="sum-row total">
-            <span>Итого к оплате</span>
-            <span>${formatPrice(calc.finalTotal)}</span>
-          </div>
-          <div class="sum-note">Без залога • Замок, держатель и багажник включены</div>
-        `;
-
-        box.innerHTML = html;
-      }
-
-      function prefillUser(nameId, contactId) {
-        try {
-          const savedUser = JSON.parse(localStorage.getItem(STORAGE_USER_KEY) || '{}');
-          if (savedUser.name) document.getElementById(nameId).value = savedUser.name;
-          if (savedUser.contact) document.getElementById(contactId).value = savedUser.contact;
-        } catch (e) {}
-      }
-
-      function saveUser(name, contact) {
-        try {
-          localStorage.setItem(STORAGE_USER_KEY, JSON.stringify({ name, contact }));
-        } catch (e) {}
-      }
-
-      function saveLocalOrder(orderRecord) {
-        try {
-          const existing = JSON.parse(localStorage.getItem(STORAGE_ORDERS_KEY) || '[]');
-          existing.unshift(orderRecord);
-          localStorage.setItem(STORAGE_ORDERS_KEY, JSON.stringify(existing.slice(0, 30)));
-        } catch (e) {}
-        renderBookings();
-      }
-
-      function openBookingModal(bikeId) {
-        selectedBike = CFG.bikes.find(b => b.id === bikeId);
-        if (!selectedBike) return;
-
-        selectedWeeks = 1;
-        selectedPayment = 'cash';
-
-        document.getElementById('modalBikeTitle').textContent = selectedBike.name;
-        document.getElementById('modalBikeDesc').textContent = selectedBike.description;
-        document.getElementById('modalBusyWarning').style.display = selectedBike.available ? 'none' : 'block';
-
-        document.getElementById('payCashSub').textContent = `${formatPrice(selectedBike.priceCashWeek)} / нед`;
-        document.getElementById('payCardSub').textContent = `${formatPrice(selectedBike.priceCardWeek)} / нед`;
-
-        document.querySelectorAll('#weeksSelector .seg-btn').forEach(b => {
-          b.classList.toggle('active', Number(b.dataset.weeks) === selectedWeeks);
-        });
-        document.querySelectorAll('#paymentSelector .seg-btn').forEach(b => {
-          b.classList.toggle('active', b.dataset.pay === selectedPayment);
-        });
-
-        const today = toLocalISODate(new Date());
-        const startEl = document.getElementById('startDate');
-        startEl.min = today;
-        startEl.value = today;
-
-        prefillUser('clientName', 'clientContact');
-        ['errName', 'errContact', 'errAgree'].forEach(id => {
-          document.getElementById(id).style.display = 'none';
-        });
-
-        renderPriceSummary();
-        document.getElementById('bookingModal').classList.add('open');
-        document.body.style.overflow = 'hidden';
-      }
-
-      function closeBookingModal() {
-        document.getElementById('bookingModal').classList.remove('open');
-        document.body.style.overflow = '';
-      }
-
-      function openRepairModal(serviceId) {
-        const select = document.getElementById('repairServiceSelect');
-        if (serviceId) {
-          const found = CFG.repairServices.find(s => s.id === serviceId);
-          if (found) select.value = found.name;
-        }
-        prefillUser('repairName', 'repairContact');
-        ['errRepairName', 'errRepairContact'].forEach(id => {
-          document.getElementById(id).style.display = 'none';
-        });
-        document.getElementById('repairModal').classList.add('open');
-        document.body.style.overflow = 'hidden';
-      }
-
-      function closeRepairModal() {
-        document.getElementById('repairModal').classList.remove('open');
-        document.body.style.overflow = '';
-      }
-
-      function showSuccessScreen(orderCode, summaryText) {
-        document.getElementById('successCode').textContent = `#${orderCode}`;
-        document.getElementById('successText').textContent = summaryText;
-        document.getElementById('successModal').classList.add('open');
-        document.body.style.overflow = 'hidden';
-      }
-
-      function closeSuccessScreen() {
-        document.getElementById('successModal').classList.remove('open');
-        document.body.style.overflow = '';
-      }
-
-      async function handleRentalSubmit() {
-        const name = document.getElementById('clientName').value.trim();
-        const contact = document.getElementById('clientContact').value.trim();
-        const comment = document.getElementById('clientComment').value.trim();
-        const agreed = document.getElementById('agreeRules').checked;
-
-        let valid = true;
-        document.getElementById('errName').style.display = name ? 'none' : 'block';
-        if (!name) valid = false;
-
-        document.getElementById('errContact').style.display = contact ? 'none' : 'block';
-        if (!contact) valid = false;
-
-        document.getElementById('errAgree').style.display = agreed ? 'none' : 'block';
-        if (!agreed) valid = false;
-
-        if (!valid) {
-          showToast('Заполните обязательные поля');
-          return;
-        }
-
-        const btn = document.getElementById('submitRentalBtn');
-        btn.disabled = true;
-        btn.textContent = 'Отправляем...';
-
-        saveUser(name, contact);
-        const calc = calculateBooking();
-        const orderCode = 'SS-' + String(Math.floor(1000 + Math.random() * 9000));
-        const detailsStr = `${pluralWeeks(calc.weeks)} (${formatRuDate(calc.startVal)} — ${formatRuDate(calc.endVal)}) • ${calc.paymentLabel}${calc.discountTier ? ` • скидка ${calc.discountTier.percent}%` : ''}`;
-        const totalStr = formatPrice(calc.finalTotal);
-
-        const cloudRes = await sendOrderToCloud({
-          order_code: orderCode,
-          order_type: 'Аренда',
-          title: selectedBike.name,
-          details: detailsStr,
-          total_text: totalStr,
-          client_name: name,
-          client_contact: contact,
-          comment: comment || '',
-          status: 'new'
-        });
-
-        btn.disabled = false;
-        btn.textContent = 'Отправить заявку';
-
-        if (!cloudRes.ok) {
-          showToast('Ошибка отправки. Проверьте интернет и попробуйте снова.');
-          return;
-        }
-
-        saveLocalOrder({
-          id: orderCode,
-          type: 'Аренда',
-          createdAt: new Date().toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }),
-          title: selectedBike.name,
-          subtitle: detailsStr,
-          totalFormatted: totalStr
-        });
-
-        closeBookingModal();
-        showSuccessScreen(
-          orderCode,
-          `Заявка на ${selectedBike.name} (${pluralWeeks(calc.weeks)}, ${totalStr}) принята! Мастер свяжется с вами по номеру ${contact}.`
-        );
-      }
-
-      async function handleRepairSubmit() {
-        const transport = document.getElementById('repairTransport').value;
-        const service = document.getElementById('repairServiceSelect').value;
-        const problem = document.getElementById('repairProblem').value.trim();
-        const name = document.getElementById('repairName').value.trim();
-        const contact = document.getElementById('repairContact').value.trim();
-
-        let valid = true;
-        document.getElementById('errRepairName').style.display = name ? 'none' : 'block';
-        if (!name) valid = false;
-
-        document.getElementById('errRepairContact').style.display = contact ? 'none' : 'block';
-        if (!contact) valid = false;
-
-        if (!valid) {
-          showToast('Заполните имя и телефон');
-          return;
-        }
-
-        const btn = document.getElementById('submitRepairBtn');
-        btn.disabled = true;
-        btn.textContent = 'Отправляем...';
-
-        saveUser(name, contact);
-        const orderCode = 'REM-' + String(Math.floor(1000 + Math.random() * 9000));
-        const titleStr = `${transport}: ${service}`;
-        const detailsStr = problem || 'Запись в мастерскую на ул. Краеведа Соловьёва, 6к4';
-
-        const cloudRes = await sendOrderToCloud({
-          order_code: orderCode,
-          order_type: 'Ремонт',
-          title: titleStr,
-          details: detailsStr,
-          total_text: 'Ремонт / ТО',
-          client_name: name,
-          client_contact: contact,
-          comment: problem || '',
-          status: 'new'
-        });
-
-        btn.disabled = false;
-        btn.textContent = 'Отправить заявку на ремонт';
-
-        if (!cloudRes.ok) {
-          showToast('Ошибка отправки. Проверьте интернет и попробуйте снова.');
-          return;
-        }
-
-        saveLocalOrder({
-          id: orderCode,
-          type: 'Ремонт',
-          createdAt: new Date().toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }),
-          title: titleStr,
-          subtitle: detailsStr,
-          totalFormatted: 'Ремонт / ТО'
-        });
-
-        closeRepairModal();
-        showSuccessScreen(
-          orderCode,
-          `Запись на ремонт (${titleStr}) принята! Мы перезвоним вам на ${contact} и подтвердим время.`
-        );
-      }
-
-      function renderBookings() {
-        let orders = [];
-        try {
-          orders = JSON.parse(localStorage.getItem(STORAGE_ORDERS_KEY) || '[]');
-        } catch (e) {}
-
-        const badge = document.getElementById('bookingsBadge');
-        if (orders.length > 0) {
-          badge.textContent = orders.length;
-          badge.classList.add('show');
-        } else {
-          badge.classList.remove('show');
-        }
-
-        const wrap = document.getElementById('bookingsList');
-        if (orders.length === 0) {
-          wrap.innerHTML = `
+      function renderLocalOrders() {
+        const list = getLocalOrders();
+        const container = document.getElementById("ordersList");
+        if (!list.length) {
+          container.innerHTML = `
             <div class="empty-state">
-              У вас пока нет заявок.<br>Выберите электровелосипед в разделе «Аренда» или запишитесь на ремонт.
-            </div>`;
-          return;
-        }
-
-        wrap.innerHTML = orders.map(ord => `
-          <div class="order-card">
-            <div class="order-top">
-              <span class="order-id">#${esc(ord.id)} • ${esc(ord.type || 'Заявка')}</span>
-              <span class="order-date-meta">${esc(ord.createdAt)}</span>
-            </div>
-            <div class="order-bike">${esc(ord.title)}</div>
-            <div class="order-details">${esc(ord.subtitle)}</div>
-            <div class="order-bottom">
-              <strong style="font-size:15px;">${esc(ord.totalFormatted)}</strong>
-              <span class="badge-status st-done">Отправлено</span>
-            </div>
-          </div>
-        `).join('');
-      }
-
-      // ================= HIDDEN ADMIN PANEL LOGIC =================
-      function openAdminPanel() {
-        document.getElementById('adminSetupNotice').style.display = isSupabaseConfigured() ? 'none' : 'block';
-        document.getElementById('adminLoginErr').style.display = 'none';
-
-        try {
-          const saved = JSON.parse(localStorage.getItem(STORAGE_ADMIN_TOKEN) || 'null');
-          if (saved && saved.access_token) adminSession = saved;
-        } catch (e) {}
-
-        if (adminSession && isSupabaseConfigured()) {
-          showAdminDashboard();
-        } else {
-          document.getElementById('adminLoginView').style.display = 'block';
-          document.getElementById('adminDashView').style.display = 'none';
-        }
-
-        document.getElementById('adminModal').classList.add('open');
-        document.body.style.overflow = 'hidden';
-      }
-
-      function closeAdminPanel() {
-        document.getElementById('adminModal').classList.remove('open');
-        document.body.style.overflow = '';
-        if (adminPollTimer) {
-          clearInterval(adminPollTimer);
-          adminPollTimer = null;
-        }
-      }
-
-      async function adminSignIn() {
-        if (!isSupabaseConfigured()) {
-          showToast('Сначала впишите ключи Supabase в config.js');
-          return;
-        }
-        const email = document.getElementById('adminEmail').value.trim();
-        const password = document.getElementById('adminPassword').value;
-        const errEl = document.getElementById('adminLoginErr');
-        errEl.style.display = 'none';
-
-        if (!email || !password) {
-          errEl.textContent = 'Введите email и пароль';
-          errEl.style.display = 'block';
-          return;
-        }
-
-        const btn = document.getElementById('adminLoginBtn');
-        btn.disabled = true;
-        btn.textContent = 'Вход...';
-
-        try {
-          const res = await fetch(`${sbBaseUrl()}/auth/v1/token?grant_type=password`, {
-            method: 'POST',
-            headers: {
-              'apikey': CFG.supabaseAnonKey.trim(),
-              'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({ email, password })
-          });
-
-          const data = await res.json();
-          if (!res.ok || !data.access_token) {
-            errEl.textContent = 'Неверный email или пароль';
-            errEl.style.display = 'block';
-            btn.disabled = false;
-            btn.textContent = 'Войти в админ-панель';
-            return;
-          }
-
-          adminSession = {
-            access_token: data.access_token,
-            refresh_token: data.refresh_token,
-            expires_at: Math.floor(Date.now() / 1000) + (data.expires_in || 3600)
-          };
-          localStorage.setItem(STORAGE_ADMIN_TOKEN, JSON.stringify(adminSession));
-          btn.disabled = false;
-          btn.textContent = 'Войти в админ-панель';
-          showAdminDashboard();
-        } catch (e) {
-          errEl.textContent = 'Ошибка соединения с Supabase';
-          errEl.style.display = 'block';
-          btn.disabled = false;
-          btn.textContent = 'Войти в админ-панель';
-        }
-      }
-
-      function adminSignOut() {
-        adminSession = null;
-        localStorage.removeItem(STORAGE_ADMIN_TOKEN);
-        if (adminPollTimer) {
-          clearInterval(adminPollTimer);
-          adminPollTimer = null;
-        }
-        document.getElementById('adminDashView').style.display = 'none';
-        document.getElementById('adminLoginView').style.display = 'block';
-        showToast('Вы вышли из админ-панели');
-      }
-
-      function showAdminDashboard() {
-        document.getElementById('adminLoginView').style.display = 'none';
-        document.getElementById('adminDashView').style.display = 'block';
-        fetchAdminOrders(false);
-        renderAdminFleet();
-
-        if (adminPollTimer) clearInterval(adminPollTimer);
-        adminPollTimer = setInterval(() => fetchAdminOrders(true), 15000);
-      }
-
-      async function fetchAdminOrders(isAutoPoll) {
-        const ok = await sbRefreshSessionIfNeeded();
-        if (!ok) {
-          adminSignOut();
-          return;
-        }
-        try {
-          const res = await fetch(`${sbBaseUrl()}/rest/v1/orders?select=*&order=created_at.desc&limit=50`, {
-            headers: sbHeaders(true)
-          });
-          if (res.status === 401) {
-            adminSignOut();
-            return;
-          }
-          const rows = await res.json();
-          if (Array.isArray(rows)) {
-            if (isAutoPoll && rows.length > 0 && lastKnownOrderId !== null && rows[0].id > lastKnownOrderId) {
-              showToast(`Новая заявка: ${rows[0].title}!`);
-              if (navigator.vibrate) navigator.vibrate([150, 80, 150]);
-            }
-            if (rows.length > 0) lastKnownOrderId = rows[0].id;
-            adminOrders = rows;
-            renderAdminOrders();
-          }
-        } catch (e) {
-          if (!isAutoPoll) showToast('Не удалось загрузить заявки');
-        }
-      }
-
-      function statusLabel(st) {
-        if (st === 'new') return { text: 'Новая', cls: 'st-new' };
-        if (st === 'progress') return { text: 'В работе', cls: 'st-progress' };
-        if (st === 'done') return { text: 'Выполнено', cls: 'st-done' };
-        return { text: 'Отменена', cls: 'st-cancelled' };
-      }
-
-      function renderAdminOrders() {
-        const newCount = adminOrders.filter(o => o.status === 'new').length;
-        document.getElementById('adminNewCount').textContent = newCount > 0 ? `(${newCount})` : '';
-
-        const filtered = adminOrders.filter(o => adminFilter === 'all' || o.status === adminFilter);
-        const wrap = document.getElementById('adminOrdersList');
-
-        if (filtered.length === 0) {
-          wrap.innerHTML = `<div class="empty-state">Заявок в этой категории пока нет.</div>`;
-          return;
-        }
-
-        wrap.innerHTML = filtered.map(o => {
-          const st = statusLabel(o.status);
-          const dt = new Date(o.created_at).toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
-          const digits = cleanPhoneDigits(o.client_contact);
-          return `
-            <div class="admin-order-card">
-              <div class="order-top">
-                <span class="order-id">#${esc(o.order_code)} • ${esc(o.order_type)}</span>
-                <span class="badge-status ${st.cls}">${st.text}</span>
-              </div>
-              <div class="order-bike">${esc(o.title)}</div>
-              <div class="order-details" style="margin-bottom:6px;">
-                ${esc(o.details)}<br>
-                <strong>Сумма:</strong> ${esc(o.total_text)}<br>
-                <strong>Клиент:</strong> ${esc(o.client_name)} (${esc(o.client_contact)})<br>
-                ${o.comment ? `<strong>Коммент:</strong> ${esc(o.comment)}<br>` : ''}
-                <span style="color:var(--text-muted); font-size:11px;">${esc(dt)}</span>
-              </div>
-              <div class="field" style="margin-bottom:8px;">
-                <select data-status-id="${o.id}" style="padding:8px 10px; font-size:12px;">
-                  <option value="new" ${o.status === 'new' ? 'selected' : ''}>Статус: Новая</option>
-                  <option value="progress" ${o.status === 'progress' ? 'selected' : ''}>Статус: В работе</option>
-                  <option value="done" ${o.status === 'done' ? 'selected' : ''}>Статус: Выполнено</option>
-                  <option value="cancelled" ${o.status === 'cancelled' ? 'selected' : ''}>Статус: Отменена</option>
-                </select>
-              </div>
-              <div class="admin-order-actions">
-                <a class="contact-btn btn-primary" style="padding:9px;" href="tel:+${esc(digits)}">Позвонить</a>
-                <a class="contact-btn btn-wa" style="padding:9px;" target="_blank" rel="noopener" href="${esc(getWhatsappUrl(o.client_contact))}">WhatsApp</a>
-              </div>
+              <div style="font-size:16px; font-weight:700; color:#fff; margin-bottom:6px;">Заявок пока нет</div>
+              <div style="font-size:13.5px;">Выберите электровелосипед во вкладке «Аренда» или запишитесь на «Ремонт».</div>
             </div>
           `;
-        }).join('');
-
-        wrap.querySelectorAll('[data-status-id]').forEach(sel => {
-          sel.addEventListener('change', () => updateAdminOrderStatus(Number(sel.dataset.statusId), sel.value));
-        });
-      }
-
-      async function updateAdminOrderStatus(id, newStatus) {
-        const ok = await sbRefreshSessionIfNeeded();
-        if (!ok) return;
-        try {
-          const res = await fetch(`${sbBaseUrl()}/rest/v1/orders?id=eq.${id}`, {
-            method: 'PATCH',
-            headers: { ...sbHeaders(true), 'Prefer': 'return=minimal' },
-            body: JSON.stringify({ status: newStatus })
-          });
-          if (res.ok) {
-            const ord = adminOrders.find(o => o.id === id);
-            if (ord) ord.status = newStatus;
-            renderAdminOrders();
-            showToast('Статус обновлён');
-          }
-        } catch (e) {
-          showToast('Ошибка обновления статуса');
+          return;
         }
-      }
-
-      function renderAdminFleet() {
-        const wrap = document.getElementById('adminFleetList');
-        wrap.innerHTML = CFG.bikes.map(bike => `
-          <div class="admin-bike-row">
-            <div>
-              <div style="font-size:14px; font-weight:800;">${esc(bike.name)}</div>
-              <div style="font-size:11px; color:var(--text-muted);">${formatPrice(bike.priceCashWeek)} нал / ${formatPrice(bike.priceCardWeek)} безнал</div>
+        container.innerHTML = list.map(o => `
+          <div class="order-card">
+            <div class="order-head">
+              <span class="order-type">${o.type === "rent" ? "Аренда" : "Ремонт"}</span>
+              <span class="order-status">${o.status || "Отправлена"}</span>
             </div>
-            <button class="toggle-btn ${bike.available ? 'on' : 'off'}" data-toggle-bike="${esc(bike.id)}" type="button">
-              ${bike.available ? '● В наличии' : '● Занят'}
-            </button>
+            <div class="order-title">${o.title}</div>
+            <div class="order-meta">
+              <div>${o.details}</div>
+              <div style="margin-top:4px;">Клиент: ${o.name} • ${o.phone}</div>
+              <div style="margin-top:2px; font-size:12px;">${o.createdAt}</div>
+            </div>
           </div>
-        `).join('');
-
-        wrap.querySelectorAll('[data-toggle-bike]').forEach(btn => {
-          btn.addEventListener('click', () => toggleBikeAvailability(btn.dataset.toggleBike));
-        });
+        `).join("");
       }
 
-      async function toggleBikeAvailability(bikeId) {
-        const bike = CFG.bikes.find(b => b.id === bikeId);
-        if (!bike) return;
-        const ok = await sbRefreshSessionIfNeeded();
-        if (!ok) return;
+      // --- FORM SUBMISSIONS ---
+      document.getElementById("rentForm").addEventListener("submit", async e => {
+        e.preventDefault();
+        if (!currentBike) return;
+        const name = document.getElementById("rentName").value.trim();
+        const phone = document.getElementById("rentPhone").value.trim();
+        const comment = document.getElementById("rentComment").value.trim();
+        const sum = calcRentSummary();
+        const payLabel = currentPay === "cash" ? "Наличные" : "Безнал";
 
-        const nextVal = !bike.available;
-        try {
-          const res = await fetch(`${sbBaseUrl()}/rest/v1/bike_status`, {
-            method: 'POST',
-            headers: { ...sbHeaders(true), 'Prefer': 'resolution=merge-duplicates,return=minimal' },
-            body: JSON.stringify({ bike_id: bikeId, available: nextVal, updated_at: new Date().toISOString() })
-          });
-          if (res.ok) {
-            bike.available = nextVal;
-            renderAdminFleet();
-            renderCatalog();
-            showToast(`${bike.name}: ${nextVal ? 'В наличии' : 'Занят'}`);
-          } else {
-            showToast('Ошибка сохранения статуса байка');
-          }
-        } catch (e) {
-          showToast('Нет соединения с Supabase');
+        const order = {
+          id: Date.now(),
+          type: "rent",
+          title: currentBike.name,
+          name,
+          phone,
+          total: sum.total,
+          details: `Срок: ${currentWeeks} нед. • Оплата: ${payLabel} • Сумма: ${fmtPrice(sum.total)}` + (comment ? ` • Комментарий: ${comment}` : ""),
+          status: "Отправлена",
+          createdAt: new Date().toLocaleString("ru-RU")
+        };
+
+        saveLocalOrder(order);
+        await sendToSupabase(order);
+        e.target.reset();
+        closeModal("rentModal");
+        showToast("Заявка на аренду отправлена! Мы скоро свяжемся с вами.");
+        switchTab("orders");
+      });
+
+      document.getElementById("repairForm").addEventListener("submit", async e => {
+        e.preventDefault();
+        const transport = document.getElementById("repTransport").value;
+        const issue = document.getElementById("repIssue").value.trim();
+        const name = document.getElementById("repName").value.trim();
+        const phone = document.getElementById("repPhone").value.trim();
+
+        const order = {
+          id: Date.now(),
+          type: "repair",
+          title: "Ремонт: " + transport,
+          name,
+          phone,
+          total: 0,
+          details: issue,
+          status: "Отправлена",
+          createdAt: new Date().toLocaleString("ru-RU")
+        };
+
+        saveLocalOrder(order);
+        await sendToSupabase(order);
+        e.target.reset();
+        showToast("Заявка на ремонт отправлена!");
+        switchTab("orders");
+      });
+
+      // --- HIDDEN ADMIN PANEL ---
+      document.getElementById("brandTapArea").addEventListener("click", () => {
+        logoTaps++;
+        clearTimeout(logoTapTimer);
+        logoTapTimer = setTimeout(() => { logoTaps = 0; }, 2000);
+        if (logoTaps >= 5) {
+          logoTaps = 0;
+          openAdminModal();
         }
-      }
+      });
 
-      function bindEvents() {
-        // Secret 5 taps on SS logo to open Admin Panel
-        document.getElementById('secretBrandTrigger').addEventListener('click', () => {
-          logoTapCount += 1;
-          clearTimeout(logoTapTimer);
-          if (logoTapCount >= 5) {
-            logoTapCount = 0;
-            openAdminPanel();
-          } else {
-            logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 1600);
+      window.openAdminModal = function () {
+        document.getElementById("adminPinInput").value = "";
+        document.getElementById("adminPinView").style.display = "block";
+        document.getElementById("adminContentView").style.display = "none";
+        document.getElementById("adminModal").classList.add("open");
+      };
+
+      window.checkAdminPin = function () {
+        const pin = document.getElementById("adminPinInput").value.trim();
+        if (pin === String(CFG.adminPin || "1234")) {
+          document.getElementById("adminPinView").style.display = "none";
+          document.getElementById("adminContentView").style.display = "block";
+          loadAdminOrders();
+        } else {
+          showToast("Неверный ПИН-код");
+        }
+      };
+
+      window.loadAdminOrders = async function () {
+        const statusEl = document.getElementById("adminSyncStatus");
+        const box = document.getElementById("adminOrdersList");
+        statusEl.textContent = "Загрузка...";
+        try {
+          const url = CFG.supabaseUrl.replace(/\/+$/, "") + "/rest/v1/orders?select=*&order=created_at.desc&limit=50";
+          const res = await fetch(url, {
+            headers: {
+              "apikey": CFG.supabaseAnonKey,
+              "Authorization": "Bearer " + CFG.supabaseAnonKey
+            }
+          });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const rows = await res.json();
+          statusEl.textContent = "Загружено из Supabase: " + rows.length;
+          if (!rows.length) {
+            box.innerHTML = `<div class="empty-state">В базе пока нет заявок</div>`;
+            return;
           }
-        });
+          box.innerHTML = rows.map(r => `
+            <div class="order-card">
+              <div class="order-head">
+                <span class="order-type">${r.type === "rent" ? "Аренда" : "Ремонт"}</span>
+                <span class="order-status">${r.status || "Новая"}</span>
+              </div>
+              <div class="order-title">${r.title || ""}</div>
+              <div class="order-meta">
+                <div>${r.details || ""}</div>
+                <div style="margin-top:4px;">${r.customer_name || ""} • <a href="tel:${r.customer_phone || ""}" style="color:#ff4d5e;">${r.customer_phone || ""}</a></div>
+                <div style="font-size:11px; margin-top:2px;">${r.created_at ? new Date(r.created_at).toLocaleString("ru-RU") : ""}</div>
+              </div>
+            </div>
+          `).join("");
+        } catch (err) {
+          statusEl.textContent = "Ошибка Supabase (проверьте таблицу orders и RLS)";
+          box.innerHTML = `<div class="empty-state">Не удалось загрузить заявки из базы (${err.message}). Локальные заявки видны во вкладке «Заявки».</div>`;
+        }
+      };
 
-        // Bottom nav
-        document.querySelectorAll('.nav-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const tab = btn.dataset.tab;
-            document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b === btn));
-            document.querySelectorAll('.tab-section').forEach(s => s.classList.toggle('active', s.id === `tab-${tab}`));
-            window.scrollTo({ top: 0, behavior: 'instant' });
-          });
-        });
-
-        document.getElementById('searchInput').addEventListener('input', (e) => {
-          searchQuery = e.target.value;
-          renderCatalog();
-        });
-
-        document.querySelectorAll('#weeksSelector .seg-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            selectedWeeks = Number(btn.dataset.weeks);
-            document.querySelectorAll('#weeksSelector .seg-btn').forEach(b => b.classList.toggle('active', b === btn));
-            renderPriceSummary();
-          });
-        });
-
-        document.querySelectorAll('#paymentSelector .seg-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            selectedPayment = btn.dataset.pay;
-            document.querySelectorAll('#paymentSelector .seg-btn').forEach(b => b.classList.toggle('active', b === btn));
-            renderPriceSummary();
-          });
-        });
-
-        document.getElementById('startDate').addEventListener('change', renderPriceSummary);
-
-        // Modal controls
-        document.getElementById('closeModalBtn').addEventListener('click', closeBookingModal);
-        document.getElementById('bookingModal').addEventListener('click', (e) => { if (e.target.id === 'bookingModal') closeBookingModal(); });
-
-        document.getElementById('openCustomRepairBtn').addEventListener('click', () => openRepairModal(null));
-        document.getElementById('closeRepairModalBtn').addEventListener('click', closeRepairModal);
-        document.getElementById('repairModal').addEventListener('click', (e) => { if (e.target.id === 'repairModal') closeRepairModal(); });
-
-        document.getElementById('closeSuccessBtn').addEventListener('click', closeSuccessScreen);
-        document.getElementById('doneSuccessBtn').addEventListener('click', closeSuccessScreen);
-
-        // In-App Order Submits
-        document.getElementById('submitRentalBtn').addEventListener('click', handleRentalSubmit);
-        document.getElementById('submitRepairBtn').addEventListener('click', handleRepairSubmit);
-
-        // Admin Panel Events
-        document.getElementById('closeAdminBtn').addEventListener('click', closeAdminPanel);
-        document.getElementById('adminLoginBtn').addEventListener('click', adminSignIn);
-        document.getElementById('adminLogoutBtn').addEventListener('click', adminSignOut);
-        document.getElementById('adminRefreshBtn').addEventListener('click', () => {
-          fetchAdminOrders(false);
-          syncLiveBikeAvailability().then(renderAdminFleet);
-          showToast('Обновлено');
-        });
-
-        document.querySelectorAll('#adminTabs .seg-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const atab = btn.dataset.atab;
-            document.querySelectorAll('#adminTabs .seg-btn').forEach(b => b.classList.toggle('active', b === btn));
-            document.getElementById('adminOrdersPane').style.display = atab === 'orders' ? 'block' : 'none';
-            document.getElementById('adminFleetPane').style.display = atab === 'fleet' ? 'block' : 'none';
-          });
-        });
-
-        document.querySelectorAll('#adminStatusFilters .admin-chip').forEach(chip => {
-          chip.addEventListener('click', () => {
-            adminFilter = chip.dataset.filter;
-            document.querySelectorAll('#adminStatusFilters .admin-chip').forEach(c => c.classList.toggle('active', c === chip));
-            renderAdminOrders();
-          });
-        });
-
-        // PWA Install Banner
-        window.addEventListener('beforeinstallprompt', (e) => {
-          e.preventDefault();
-          deferredInstallPrompt = e;
-          document.getElementById('installBanner').classList.add('visible');
-        });
-
-        document.getElementById('btnInstallApp').addEventListener('click', async () => {
-          if (!deferredInstallPrompt) return;
-          deferredInstallPrompt.prompt();
-          const { outcome } = await deferredInstallPrompt.userChoice;
-          deferredInstallPrompt = null;
-          document.getElementById('installBanner').classList.remove('visible');
-          if (outcome === 'accepted') showToast('Приложение устанавливается...');
-        });
-
-        document.getElementById('btnDismissInstall').addEventListener('click', () => {
-          document.getElementById('installBanner').classList.remove('visible');
-        });
-
-        window.addEventListener('appinstalled', () => {
-          document.getElementById('installBanner').classList.remove('visible');
-          showToast('Смарт Сервис установлен на рабочий стол!');
+      // --- SERVICE WORKER ---
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("sw.js?v=5").catch(() => {});
         });
       }
 
-      if ('serviceWorker' in navigator) {
-        window.addEventListener('load', () => {
-          navigator.serviceWorker.register('./sw.js').catch(() => {});
-        });
-      }
-
-      initStaticContent();
-      renderCatalog();
-      renderRepairTab();
-      renderBookings();
-      bindEvents();
-      syncLiveBikeAvailability();
+      // --- BOOT ---
+      initHeaderAndInfo();
+      renderBikes("");
+      renderRepairs();
+      updateOrdersBadge();
     })();
   </script>
 </body>
