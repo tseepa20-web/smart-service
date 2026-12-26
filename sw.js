@@ -1,9 +1,11 @@
-const CACHE_NAME = "smart-service-v9";
+const CACHE_NAME = "smart-service-v10";
 const ASSETS = [
   "./",
   "./index.html",
   "./config.js",
-  "./manifest.json"
+  "./manifest.json",
+  "./icon-192.png",
+  "./icon-512.png"
 ];
 
 self.addEventListener("install", (event) => {

@@ -521,7 +521,18 @@
   <header class="header">
     <div class="container header-inner">
       <div class="brand" id="brandTapArea" title="Смарт Сервис">
-        <div class="logo-badge">SS</div>
+        <div class="logo-badge" aria-label="Смарт Сервис" style="padding:4px; background:#14161b; border:1.5px solid #e50914;">
+          <svg viewBox="0 0 100 100" width="30" height="30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="24" cy="68" r="15" stroke="#ffffff" stroke-width="5.5"/>
+            <circle cx="24" cy="68" r="9.5" stroke="#e50914" stroke-width="3"/>
+            <circle cx="76" cy="68" r="15" stroke="#ffffff" stroke-width="5.5"/>
+            <circle cx="76" cy="68" r="9.5" stroke="#e50914" stroke-width="3"/>
+            <path d="M24 68 L42 42 L66 42 L48 68 Z" stroke="#ffffff" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M42 42 L38 30 M31 30 L45 30" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+            <path d="M76 68 L64 32 L73 28" stroke="#e50914" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <polygon points="55,34 44,54 53,54 46,74 63,49 53,49" fill="#e50914"/>
+          </svg>
+        </div>
         <div class="brand-text">
           <div class="brand-title" id="headerTitle">СМАРТ <span>СЕРВИС</span></div>
           <div class="brand-sub" id="headerTagline">Аренда и ремонт электротранспорта</div>
@@ -553,7 +564,7 @@
         <button class="chip" type="button" onclick="openRulesModal()"><span class="dot dot-green"></span>Без залога</button>
         <button class="chip" type="button" onclick="openRulesModal()"><span class="dot dot-red"></span>Аренда от 1 недели</button>
         <button class="chip" type="button" onclick="openAuthModal()"><span class="dot dot-green"></span>−5% в приложении</button>
-        <button class="chip" type="button" onclick="setQuickFilter('60v')">60V / Дальний ход</button>
+        <button class="chip" type="button" onclick="setQuickFilter('60v')">60 В / Дальний ход</button>
         <button class="chip" type="button" onclick="setQuickFilter('courier')">Курьерские</button>
         <button class="chip" type="button" onclick="setQuickFilter('light')">Лёгкие</button>
       </div>
@@ -650,7 +661,13 @@
         <ul class="kit-list" id="cntKitList"></ul>
       </div>
     </section>
-  </main>
+  
+      <footer id="legalFooter" style="margin:24px 0 84px; padding:14px; border-top:1px solid var(--border); font-size:11.5px; line-height:1.5; color:var(--muted); text-align:center;">
+        <div id="legalAddressLine"></div>
+        <div id="legalEntityLine" style="margin-top:4px;"></div>
+        <div id="legalOfferLine" style="margin-top:4px; opacity:0.85;"></div>
+      </footer>
+    </main>
 
   <!-- BOTTOM NAVIGATION -->
   <nav class="bottom-nav">
@@ -774,8 +791,10 @@
           <label class="form-label">Желаемая дата выдачи</label>
           <input class="form-input" id="rentDate" type="date" />
         </div>
-        <div class="form-group" style="display:none;">
-        </div>
+        <label style="display:flex; align-items:flex-start; gap:8px; font-size:12px; color:var(--muted); margin-bottom:12px; cursor:pointer;">
+          <input type="checkbox" id="rentConsent" checked required style="margin-top:2px; accent-color:var(--red);" />
+          <span>Согласен на обработку персональных данных для оформления заявки (ФЗ-152).</span>
+        </label>
         <button class="btn-primary" id="rentSubmitBtn" type="submit" style="width:100%;">Оформить заявку</button>
       </form>
     </div>
@@ -841,7 +860,7 @@
           <button class="seg-btn active" type="button" id="admTabOrdersBtn" onclick="switchAdminTab('orders')">Заявки</button>
           <button class="seg-btn" type="button" id="admTabParkBtn" onclick="switchAdminTab('park')">Парк и ТО</button>
           <button class="seg-btn" type="button" id="admTabBikesBtn" onclick="switchAdminTab('bikes')">Каталог</button>
-          <button class="seg-btn" type="button" id="admTabSettingsBtn" onclick="switchAdminTab('settings')">TG</button>
+          <button class="seg-btn" type="button" id="admTabSettingsBtn" onclick="switchAdminTab('settings')">Телеграм</button>
         </div>
 
         <!-- ADMIN: ORDERS -->
@@ -953,7 +972,7 @@
         <!-- ADMIN: TELEGRAM SETTINGS -->
         <div id="adminSettingsTab" style="display:none;">
           <div class="admin-bike-card">
-            <div style="font-weight:800; font-size:15px; margin-bottom:6px;">Уведомления в Telegram</div>
+            <div style="font-weight:800; font-size:15px; margin-bottom:6px;">Уведомления в Телеграм</div>
             <div style="font-size:13px; color:var(--muted); line-height:1.45; margin-bottom:12px;">
               Чтобы заявки приходили мгновенно в Telegram, впишите <code>telegramBotToken</code> и <code>telegramChatId</code> в файл <code>config.js</code> на GitHub.
             </div>
@@ -972,12 +991,12 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="config.js?v=9"></script>
+  <script src="config.js?v=10"></script>
   <script>
     (function () {
       const CFG = window.APP_CONFIG || {};
-      const ORDERS_KEY = "smart_service_orders_v9";
-      const CLIENT_KEY = "smart_service_client_v9";
+      const ORDERS_KEY = "smart_service_orders_v10";
+      const CLIENT_KEY = "smart_service_client_v10";
 
       const RENTAL_STATUSES = ["Новая", "Подтверждена", "Выдан в аренду", "Завершена", "Отменена"];
       const REPAIR_STATUSES = ["Новая", "Принят в ремонт", "Диагностика", "В работе", "Готов к выдаче", "Выдан", "Отменена"];
@@ -1048,17 +1067,22 @@
         const token = String(CFG.telegramBotToken || "").trim();
         const chatId = String(CFG.telegramChatId || "").trim();
         if (!token || !chatId) return false;
+        const url = "https://api.telegram.org/bot" + token + "/sendMessage";
         try {
-          const res = await fetch("https://api.telegram.org/bot" + token + "/sendMessage", {
+          const res = await fetch(url, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              chat_id: chatId,
-              text: text,
-              parse_mode: "HTML"
-            })
+            body: JSON.stringify({ chat_id: chatId, text: text, parse_mode: "HTML" })
           });
-          return res.ok;
+          if (res.ok) return true;
+          // Fallback: отправка без HTML-разметки, если в тексте были спецсимволы
+          const plain = String(text).replace(/<[^>]*>/g, "");
+          const res2 = await fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ chat_id: chatId, text: plain })
+          });
+          return res2.ok;
         } catch (e) {
           return false;
         }
@@ -1250,10 +1274,10 @@
 
         const actions = [];
         if (CFG.phoneRaw) actions.push(`<a class="contact-btn red" href="tel:${CFG.phoneRaw}">Позвонить: ${escHtml(CFG.phoneDisplay || CFG.phoneRaw)}</a>`);
-        if (CFG.whatsappNumber) actions.push(`<a class="contact-btn wa" href="https://wa.me/${CFG.whatsappNumber}" target="_blank" rel="noopener">Написать в WhatsApp</a>`);
+        if (CFG.whatsappNumber) actions.push(`<a class="contact-btn wa" href="https://wa.me/${CFG.whatsappNumber}" target="_blank" rel="noopener">Написать в Ватсап</a>`);
         if (CFG.telegramTarget) {
           const tgClean = String(CFG.telegramTarget).replace(/^@/, "");
-          actions.push(`<a class="contact-btn tg" href="https://t.me/${tgClean}" target="_blank" rel="noopener">Написать в Telegram</a>`);
+          actions.push(`<a class="contact-btn tg" href="https://t.me/${tgClean}" target="_blank" rel="noopener">Написать в Телеграм</a>`);
         }
         if (CFG.vkUrl) actions.push(`<a class="contact-btn" href="${CFG.vkUrl}" target="_blank" rel="noopener">Группа ВКонтакте</a>`);
         if (CFG.mapUrl) actions.push(`<a class="contact-btn" href="${CFG.mapUrl}" target="_blank" rel="noopener">Открыть на Яндекс Картах</a>`);
@@ -1552,6 +1576,7 @@
               total_price: order.total || 0,
               status: "Новая",
               photos: order.photos || [],
+              desired_date: order.desiredDate || "",
               master_comment: "",
               final_price: 0
             })
@@ -1604,7 +1629,7 @@
 
         saveLocalOrder(order);
         await sendOrderToSupabase(order);
-        notifyTelegram(`🔄 <b>Продление аренды</b>\nМодель: ${escHtml(cleanTitle)}\nКлиент: ${escHtml(order.name)}\nТелефон: +${order.phoneNorm}\n${order.details}`);
+        await notifyTelegram(`🔄 <b>Продление аренды</b>\nМодель: ${escHtml(cleanTitle)}\nКлиент: ${escHtml(order.name)}\nТелефон: +${order.phoneNorm}\n${escHtml(order.details)}`);
         showToast("Заявка на продление отправлена!");
         refreshClientOrders();
       };
@@ -1702,6 +1727,7 @@
           const name = document.getElementById("rentName").value.trim();
           const phone = document.getElementById("rentPhone").value.trim();
           const comment = document.getElementById("rentComment").value.trim();
+          const desiredDate = document.getElementById("rentDate") ? document.getElementById("rentDate").value : "";
           const sum = calcRentSummary();
           const payLabel = currentPay === "cash" ? "Наличные" : "Безнал";
 
@@ -1713,8 +1739,10 @@
             phone,
             phoneNorm: normalizePhone(phone),
             total: sum.total,
+            desiredDate,
             details: `Срок: ${currentWeeks} нед. • Оплата: ${payLabel} • Сумма: ${fmtPrice(sum.total)}` +
               (sum.discount > 0 ? ` (скидка ${sum.discount}%)` : "") +
+              (desiredDate ? ` • Дата выдачи: ${desiredDate}` : "") +
               (comment ? ` • Комментарий: ${comment}` : ""),
             status: "Новая",
             photos: [],
@@ -1723,7 +1751,7 @@
 
           saveLocalOrder(order);
           await sendOrderToSupabase(order);
-          notifyTelegram(`🚲 <b>Новая заявка на аренду</b>\nМодель: ${escHtml(order.title)}\nКлиент: ${escHtml(order.name)}\nТелефон: +${order.phoneNorm}\n${escHtml(order.details)}`);
+          await notifyTelegram(`🚲 <b>Новая заявка на аренду</b>\nМодель: ${escHtml(order.title)}\nКлиент: ${escHtml(order.name)}\nТелефон: +${order.phoneNorm}\n${escHtml(order.details)}`);
           document.getElementById("rentComment").value = "";
           closeModal("rentModal");
           showToast("Заявка на аренду отправлена!");
@@ -1764,7 +1792,7 @@
 
           saveLocalOrder(order);
           await sendOrderToSupabase(order);
-          notifyTelegram(`🔧 <b>Новая заявка на ремонт</b>\nТранспорт: ${escHtml(transport)}\nКлиент: ${escHtml(name)}\nТелефон: +${order.phoneNorm}\nПроблема: ${escHtml(order.details)}${order.photos.length ? `\n📷 Прикреплено фото: ${order.photos.length} шт.` : ""}`);
+          await notifyTelegram(`🔧 <b>Новая заявка на ремонт</b>\nТранспорт: ${escHtml(transport)}\nКлиент: ${escHtml(name)}\nТелефон: +${order.phoneNorm}\nПроблема: ${escHtml(order.details)}${order.photos.length ? `\n📷 Прикреплено фото: ${order.photos.length} шт.` : ""}`);
           document.getElementById("repIssue").value = "";
           repairPhotos = [];
           renderRepairPhotoPreview();
@@ -2103,7 +2131,7 @@
           const matchSearch = !q || hay.includes(q);
           if (!matchSearch) return false;
           if (!activeQuickFilter) return true;
-          if (activeQuickFilter === "60v") return hay.includes("60v") || hay.includes("дальн");
+          if (activeQuickFilter === "60v") return hay.includes("60v") || hay.includes("60 в") || hay.includes("дальн");
           if (activeQuickFilter === "courier") return b.silhouette === "courier" || hay.includes("курьер") || hay.includes("lifepo4");
           if (activeQuickFilter === "light") return hay.includes("лёгк") || hay.includes("базов") || Number(b.priceCashWeek || 0) <= 3000;
           return true;
@@ -2390,10 +2418,20 @@
         onParkBikeChange();
       };
 
+      
+      (function initLegalFooter() {
+        const a = document.getElementById("legalAddressLine");
+        const e = document.getElementById("legalEntityLine");
+        const o = document.getElementById("legalOfferLine");
+        if (a) a.textContent = (CFG.fullAddress || "") + (CFG.phoneDisplay ? " • " + CFG.phoneDisplay : "");
+        if (e) e.textContent = CFG.legalEntity || "";
+        if (o) o.textContent = CFG.legalOfferNote || "Информация носит справочный характер и не является публичной офертой (ст. 437 ГК РФ).";
+      })();
+
       // --- SERVICE WORKER ---
       if ("serviceWorker" in navigator) {
         window.addEventListener("load", () => {
-          navigator.serviceWorker.register("sw.js?v=9").catch(() => {});
+          navigator.serviceWorker.register("sw.js?v=10").catch(() => {});
         });
       }
 
