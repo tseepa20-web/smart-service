@@ -8,7 +8,7 @@ window.APP_CONFIG = {
   // --- 0. ПОДКЛЮЧЕНИЕ БАЗЫ SUPABASE ---
   supabaseUrl: "https://ckisdxccbqzkayqldbba.supabase.co",
   supabaseAnonKey: "sb_publishable_72j5vBsqqHiCzQa2huyTNw_V18BbMF8",
-  adminPin: "1234", // ПИН-код админ-панели (кнопка «Админ» или 5 нажатий на логотип SS)
+  adminPin: "3002", // ПИН-код админ-панели (кнопка «Админ» или 5 нажатий на логотип SS)
 
   // --- 0.1. УВЕДОМЛЕНИЯ В TELEGRAM ---
   telegramBotToken: "9240098898:AAEX-BJKHGk2ipQVf2B0cM-a3CzDVqmmdgY",

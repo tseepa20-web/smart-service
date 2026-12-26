@@ -553,6 +553,9 @@
         <button class="chip" type="button" onclick="openRulesModal()"><span class="dot dot-green"></span>Без залога</button>
         <button class="chip" type="button" onclick="openRulesModal()"><span class="dot dot-red"></span>Аренда от 1 недели</button>
         <button class="chip" type="button" onclick="openAuthModal()"><span class="dot dot-green"></span>−5% в приложении</button>
+        <button class="chip" type="button" onclick="setQuickFilter('60v')">60V / Дальний ход</button>
+        <button class="chip" type="button" onclick="setQuickFilter('courier')">Курьерские</button>
+        <button class="chip" type="button" onclick="setQuickFilter('light')">Лёгкие</button>
       </div>
 
       <div class="search-box">
@@ -767,6 +770,12 @@
           <label class="form-label">Комментарий (необязательно)</label>
           <input class="form-input" id="rentComment" type="text" placeholder="Когда планируете забрать?" />
         </div>
+        <div class="form-group">
+          <label class="form-label">Желаемая дата выдачи</label>
+          <input class="form-input" id="rentDate" type="date" />
+        </div>
+        <div class="form-group" style="display:none;">
+        </div>
         <button class="btn-primary" id="rentSubmitBtn" type="submit" style="width:100%;">Оформить заявку</button>
       </form>
     </div>
@@ -827,10 +836,12 @@
         <button class="btn-primary" type="button" style="width:100%;" onclick="checkAdminPin()">Войти</button>
       </div>
       <div id="adminContentView" style="display:none;">
-        <div class="seg-row-3" style="margin-bottom:14px;">
+        <div id="adminDailySummary" class="total-box" style="margin-top:0; margin-bottom:10px; font-size:12.5px;"></div>
+        <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-bottom:14px;">
           <button class="seg-btn active" type="button" id="admTabOrdersBtn" onclick="switchAdminTab('orders')">Заявки</button>
-          <button class="seg-btn" type="button" id="admTabBikesBtn" onclick="switchAdminTab('bikes')">Велосипеды</button>
-          <button class="seg-btn" type="button" id="admTabSettingsBtn" onclick="switchAdminTab('settings')">Telegram</button>
+          <button class="seg-btn" type="button" id="admTabParkBtn" onclick="switchAdminTab('park')">Парк и ТО</button>
+          <button class="seg-btn" type="button" id="admTabBikesBtn" onclick="switchAdminTab('bikes')">Каталог</button>
+          <button class="seg-btn" type="button" id="admTabSettingsBtn" onclick="switchAdminTab('settings')">TG</button>
         </div>
 
         <!-- ADMIN: ORDERS -->
@@ -840,6 +851,53 @@
             <button class="btn-secondary" type="button" style="padding:6px 10px; font-size:12px;" onclick="loadAdminOrders()">Обновить</button>
           </div>
           <div id="adminOrdersList"></div>
+        </div>
+
+        
+        <!-- ADMIN: PARK, NUMBERING & MAINTENANCE LOG -->
+        <div id="adminParkTab" style="display:none;">
+          <div class="admin-bike-card">
+            <label class="form-label">Выберите модель для нумерации и истории ТО</label>
+            <select class="form-select" id="parkBikeSelect" onchange="onParkBikeChange()"></select>
+            <div id="parkExpensesSummary" style="margin-top:10px; font-size:13px; color:var(--green); font-weight:700;"></div>
+          </div>
+
+          <div class="admin-bike-card" style="border-color:var(--red);">
+            <div style="font-weight:800; font-size:14.5px; margin-bottom:8px;">Добавить номерной велосипед в парк</div>
+            <div class="admin-row-2" style="margin-top:0;">
+              <input class="form-input" id="unitNumInput" type="text" placeholder="Номер (напр. #01 или H10-1)" style="padding:8px; font-size:13.5px;" />
+              <input class="form-input" id="unitSerialInput" type="text" placeholder="Рама / АКБ (опц.)" style="padding:8px; font-size:13.5px;" />
+            </div>
+            <div class="admin-row-2">
+              <select class="form-select" id="unitStatusSelect" style="padding:8px; font-size:13px;">
+                <option value="Свободен">Свободен</option>
+                <option value="В аренде">В аренде</option>
+                <option value="На ТО">На ТО</option>
+                <option value="АКБ на зарядке">АКБ на зарядке</option>
+              </select>
+              <button class="btn-primary" type="button" style="padding:8px 12px; font-size:13px;" onclick="addBikeUnit()">+ Добавить номер</button>
+            </div>
+          </div>
+
+          <div style="font-weight:800; font-size:14px; margin:12px 0 8px;">Единицы парка</div>
+          <div id="parkUnitsList"></div>
+
+          <div class="admin-bike-card" style="margin-top:14px;">
+            <div style="font-weight:800; font-size:14.5px; margin-bottom:8px;">Записать ТО / расход по велосипеду</div>
+            <div class="admin-row-2" style="margin-top:0;">
+              <input class="form-input" id="maintDateInput" type="date" style="padding:8px; font-size:13px;" />
+              <select class="form-select" id="maintUnitSelect" style="padding:8px; font-size:13px;"></select>
+            </div>
+            <div class="admin-row-2">
+              <input class="form-input" id="maintWorkInput" type="text" placeholder="Работа (колодки, шина, АКБ...)" style="padding:8px; font-size:13px;" />
+              <input class="form-input" id="maintCostInput" type="number" placeholder="Расход (₽)" style="padding:8px; font-size:13px;" />
+            </div>
+            <input class="form-input" id="maintNotesInput" type="text" placeholder="Заметка мастера (необязательно)" style="padding:8px; font-size:13px; margin-top:8px;" />
+            <button class="btn-primary" type="button" style="width:100%; margin-top:10px; padding:9px; font-size:13.5px;" onclick="addMaintenanceRecord()">Сохранить запись ТО</button>
+          </div>
+
+          <div style="font-weight:800; font-size:14px; margin:12px 0 8px;">История ТО и расходов</div>
+          <div id="maintHistoryList"></div>
         </div>
 
         <!-- ADMIN: BIKES -->
@@ -914,12 +972,12 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="config.js?v=8"></script>
+  <script src="config.js?v=9"></script>
   <script>
     (function () {
       const CFG = window.APP_CONFIG || {};
-      const ORDERS_KEY = "smart_service_orders_v8";
-      const CLIENT_KEY = "smart_service_client_v8";
+      const ORDERS_KEY = "smart_service_orders_v9";
+      const CLIENT_KEY = "smart_service_client_v9";
 
       const RENTAL_STATUSES = ["Новая", "Подтверждена", "Выдан в аренду", "Завершена", "Отменена"];
       const REPAIR_STATUSES = ["Новая", "Принят в ремонт", "Диагностика", "В работе", "Готов к выдаче", "Выдан", "Отменена"];
@@ -2031,10 +2089,311 @@
         }
       };
 
+      
+      // --- v9 EXTENSIONS: FILTERS, KPI, TEMPLATES, FULL BIKE EDIT, PARK & MAINTENANCE ---
+      let activeQuickFilter = "";
+      let parkUnits = [];
+      let parkMaint = [];
+
+      window.setQuickFilter = function (mode) {
+        activeQuickFilter = activeQuickFilter === mode ? "" : mode;
+        const q = document.getElementById("searchInput").value.trim().toLowerCase();
+        const filtered = bikesData.filter(b => {
+          const hay = [b.name, b.category, b.description, ...(b.specs || [])].join(" ").toLowerCase();
+          const matchSearch = !q || hay.includes(q);
+          if (!matchSearch) return false;
+          if (!activeQuickFilter) return true;
+          if (activeQuickFilter === "60v") return hay.includes("60v") || hay.includes("дальн");
+          if (activeQuickFilter === "courier") return b.silhouette === "courier" || hay.includes("курьер") || hay.includes("lifepo4");
+          if (activeQuickFilter === "light") return hay.includes("лёгк") || hay.includes("базов") || Number(b.priceCashWeek || 0) <= 3000;
+          return true;
+        });
+        const list = document.getElementById("bikeList");
+        if (!filtered.length) {
+          list.innerHTML = `<div class="empty-state">По фильтру ничего не найдено. <button class="btn-secondary" type="button" onclick="setQuickFilter('')">Сбросить</button></div>`;
+          return;
+        }
+        const prev = bikesData;
+        bikesData = filtered;
+        renderBikes("");
+        bikesData = prev;
+        if (activeQuickFilter) showToast("Фильтр включён — нажмите ещё раз для сброса");
+      };
+
+      function renderDailySummary(rows) {
+        const box = document.getElementById("adminDailySummary");
+        if (!box || !Array.isArray(rows)) return;
+        const newCnt = rows.filter(r => (r.status || "Новая") === "Новая").length;
+        const repCnt = rows.filter(r => r.type === "repair" && !/выдан|заверш|отмен/i.test(r.status || "")).length;
+        const sumClosed = rows
+          .filter(r => /заверш|выдан/i.test(r.status || ""))
+          .reduce((acc, r) => acc + Number(r.final_price || r.total_price || 0), 0);
+        box.innerHTML = `
+          <div><b>Новых:</b> ${newCnt} • <b>В ремонте:</b> ${repCnt}</div>
+          <div style="color:var(--green); font-weight:800;">Закрыто: ${fmtPrice(sumClosed)}</div>
+        `;
+      }
+
+      const origLoadAdminOrders = window.loadAdminOrders;
+      window.loadAdminOrders = async function () {
+        await origLoadAdminOrders();
+        try {
+          const res = await fetch(sbUrl("orders?select=*&order=created_at.desc&limit=50"), { headers: sbHeaders() });
+          if (!res.ok) return;
+          const rows = await res.json();
+          renderDailySummary(rows);
+          const box = document.getElementById("adminOrdersList");
+          if (!rows.length || !box) return;
+          const templates = [
+            "Готово, можно забирать",
+            "Нужна замена камеры / покрышки",
+            "Ждём запчасть, уточним срок",
+            "Договор и комплект проверены"
+          ];
+          box.innerHTML = rows.map(r => {
+            const list = r.type === "rent"
+              ? ["Новая", "Подтверждена", "Выдан в аренду", "Завершена", "Отменена"]
+              : ["Новая", "Принят в ремонт", "Диагностика", "В работе", "Готов к выдаче", "Выдан", "Отменена"];
+            const opts = list.map(st => `<option value="${st}" ${st === r.status ? "selected" : ""}>${st}</option>`).join("");
+            const tplHtml = templates.map(t => `<button class="btn-secondary" type="button" style="padding:5px 8px; font-size:11px;" onclick="applyMasterTemplate(${r.id}, '${t.replace(/'/g, "\\'")}')">${t}</button>`).join("");
+            return `
+              <div class="order-card" style="background:var(--surface-2);">
+                <div class="order-head">
+                  <span class="order-type">${r.type === "rent" ? "Аренда" : "Ремонт"} #${r.id}</span>
+                  <span class="order-status ${statusClass(r.status)}">${escHtml(r.status || "Новая")}</span>
+                </div>
+                <div class="order-title">${escHtml(r.title || "")}</div>
+                <div class="order-meta">
+                  <div>${escHtml(r.details || "")}</div>
+                  ${renderPhotoStripHtml(r.photos)}
+                  <div style="margin-top:4px;">${escHtml(r.customer_name || "")} • <a href="tel:+${escHtml(r.customer_phone || "")}" style="color:#ff4d5e;">+${escHtml(r.customer_phone || "")}</a></div>
+                  <div style="font-size:11px; margin-top:2px;">${r.created_at ? new Date(r.created_at).toLocaleString("ru-RU") : ""}</div>
+                </div>
+                <div style="display:flex; gap:4px; flex-wrap:wrap; margin-top:8px;">${tplHtml}</div>
+                <div style="margin-top:8px; display:flex; flex-direction:column; gap:8px;">
+                  <div class="admin-row-2" style="margin-top:0;">
+                    <select class="form-select" id="st-${r.id}" style="padding:8px 10px; font-size:13px;">${opts}</select>
+                    <input class="form-input" id="pr-${r.id}" type="number" style="padding:8px 10px; font-size:13px;" placeholder="Цена мастера (₽)" value="${Number(r.final_price || 0) || ""}" />
+                  </div>
+                  <input class="form-input" id="cm-${r.id}" type="text" style="padding:8px 10px; font-size:13px;" placeholder="Комментарий мастера (увидит клиент)" value="${escHtml(r.master_comment || "")}" />
+                  <input class="form-input" id="dp-${r.id}" type="text" style="padding:8px 10px; font-size:12.5px;" placeholder="Отметка договора / АКБ / возврата (внутр.)" value="${escHtml(r.deposit_note || "")}" />
+                  <div style="display:flex; gap:8px;">
+                    <button class="btn-primary" type="button" style="flex:1; padding:8px 12px; font-size:13px;" onclick="saveOrderAdminV9(${r.id})">Сохранить</button>
+                    <button class="btn-danger" type="button" onclick="deleteAdminOrder(${r.id})">Удалить</button>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join("");
+        } catch (e) {}
+      };
+
+      window.applyMasterTemplate = function (id, text) {
+        const cm = document.getElementById("cm-" + id);
+        if (cm) cm.value = text;
+        if (/готово/i.test(text)) {
+          const st = document.getElementById("st-" + id);
+          if (st) {
+            const opt = Array.from(st.options).find(o => /готов/i.test(o.value));
+            if (opt) st.value = opt.value;
+          }
+        }
+        showToast("Шаблон подставлен — нажмите «Сохранить»");
+      };
+
+      window.saveOrderAdminV9 = async function (id) {
+        const status = document.getElementById("st-" + id).value;
+        const finalPrice = Number(document.getElementById("pr-" + id).value || 0);
+        const masterComment = document.getElementById("cm-" + id).value.trim();
+        const depositNote = document.getElementById("dp-" + id) ? document.getElementById("dp-" + id).value.trim() : "";
+        try {
+          const res = await fetch(sbUrl("orders?id=eq." + id), {
+            method: "PATCH",
+            headers: sbHeaders({ "Content-Type": "application/json", "Prefer": "return=minimal" }),
+            body: JSON.stringify({ status, final_price: finalPrice, master_comment: masterComment, deposit_note: depositNote })
+          });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          showToast("Заявка #" + id + " сохранена");
+          loadAdminOrders();
+        } catch (e) {
+          showToast("Ошибка сохранения: " + e.message);
+        }
+      };
+
+      const origSwitchAdminTab = window.switchAdminTab;
+      window.switchAdminTab = function (tab) {
+        origSwitchAdminTab(tab);
+        const parkBtn = document.getElementById("admTabParkBtn");
+        const parkTab = document.getElementById("adminParkTab");
+        if (parkBtn) parkBtn.classList.toggle("active", tab === "park");
+        if (parkTab) parkTab.style.display = tab === "park" ? "block" : "none";
+        if (tab === "park") initParkTab();
+      };
+
+      async function initParkTab() {
+        const sel = document.getElementById("parkBikeSelect");
+        const currentVal = sel.value;
+        sel.innerHTML = bikesData.map(b => `<option value="${escHtml(b.id)}">${escHtml(b.name)}</option>`).join("");
+        if (currentVal && bikesData.some(b => b.id === currentVal)) sel.value = currentVal;
+        const dateEl = document.getElementById("maintDateInput");
+        if (dateEl && !dateEl.value) dateEl.value = new Date().toISOString().slice(0, 10);
+        await onParkBikeChange();
+      }
+
+      window.onParkBikeChange = async function () {
+        const bikeId = document.getElementById("parkBikeSelect").value;
+        if (!bikeId) return;
+        try {
+          const [uRes, mRes] = await Promise.all([
+            fetch(sbUrl("bike_units?bike_id=eq." + encodeURIComponent(bikeId) + "&order=unit_number.asc"), { headers: sbHeaders() }),
+            fetch(sbUrl("bike_maintenance?bike_id=eq." + encodeURIComponent(bikeId) + "&order=service_date.desc,id.desc"), { headers: sbHeaders() })
+          ]);
+          parkUnits = uRes.ok ? await uRes.json() : [];
+          parkMaint = mRes.ok ? await mRes.json() : [];
+        } catch (e) {
+          parkUnits = [];
+          parkMaint = [];
+        }
+        renderParkUnitsAndMaint(bikeId);
+      };
+
+      function renderParkUnitsAndMaint(bikeId) {
+        const totalCost = parkMaint.reduce((s, x) => s + Number(x.cost || 0), 0);
+        document.getElementById("parkExpensesSummary").textContent =
+          `Единиц в парке: ${parkUnits.length} • Записей ТО: ${parkMaint.length} • Расходы на модель: ${fmtPrice(totalCost)}`;
+
+        const unitSel = document.getElementById("maintUnitSelect");
+        unitSel.innerHTML = `<option value="">Без номера (общий)</option>` +
+          parkUnits.map(u => `<option value="${u.id}|${escHtml(u.unit_number)}">${escHtml(u.unit_number)}</option>`).join("");
+
+        const uBox = document.getElementById("parkUnitsList");
+        if (!parkUnits.length) {
+          uBox.innerHTML = `<div class="empty-state">Номера для этой модели ещё не добавлены</div>`;
+        } else {
+          uBox.innerHTML = parkUnits.map(u => `
+            <div class="admin-bike-card">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <div>
+                  <div style="font-weight:900; font-size:15px; color:var(--red);">${escHtml(u.unit_number)}</div>
+                  <div style="font-size:12px; color:var(--muted);">${escHtml(u.serial_or_frame || "Без серийника")}</div>
+                </div>
+                <button class="btn-danger" type="button" onclick="deleteBikeUnit(${u.id})">Удалить</button>
+              </div>
+              <div class="admin-row-2">
+                <select class="form-select" style="padding:7px; font-size:12.5px;" onchange="updateBikeUnit(${u.id}, 'unit_status', this.value)">
+                  ${["Свободен", "В аренде", "На ТО", "АКБ на зарядке"].map(st => `<option value="${st}" ${st === u.unit_status ? "selected" : ""}>${st}</option>`).join("")}
+                </select>
+                <select class="form-select" style="padding:7px; font-size:12.5px;" onchange="updateBikeUnit(${u.id}, 'battery_status', this.value)">
+                  ${["В норме", "На зарядке", "В ремонте", "Подмена"].map(st => `<option value="${st}" ${st === u.battery_status ? "selected" : ""}>АКБ: ${st}</option>`).join("")}
+                </select>
+              </div>
+            </div>
+          `).join("");
+        }
+
+        const mBox = document.getElementById("maintHistoryList");
+        if (!parkMaint.length) {
+          mBox.innerHTML = `<div class="empty-state">История ТО и расходов пока пуста</div>`;
+        } else {
+          mBox.innerHTML = parkMaint.map(m => `
+            <div class="order-card" style="background:var(--surface-2);">
+              <div class="order-head">
+                <span class="order-type">${escHtml(m.service_date)} ${m.unit_number ? "• " + escHtml(m.unit_number) : ""}</span>
+                <span class="order-status">${fmtPrice(m.cost || 0)}</span>
+              </div>
+              <div class="order-title">${escHtml(m.work_type)}</div>
+              ${m.notes ? `<div class="order-meta">${escHtml(m.notes)}</div>` : ""}
+              <div style="margin-top:8px;"><button class="btn-danger" type="button" onclick="deleteMaintenanceRecord(${m.id})">Удалить запись</button></div>
+            </div>
+          `).join("");
+        }
+      }
+
+      window.addBikeUnit = async function () {
+        const bikeId = document.getElementById("parkBikeSelect").value;
+        const unitNumber = document.getElementById("unitNumInput").value.trim();
+        const serial = document.getElementById("unitSerialInput").value.trim();
+        const status = document.getElementById("unitStatusSelect").value;
+        if (!bikeId || !unitNumber) { showToast("Укажите номер велосипеда"); return; }
+        try {
+          const res = await fetch(sbUrl("bike_units"), {
+            method: "POST",
+            headers: sbHeaders({ "Content-Type": "application/json", "Prefer": "return=minimal" }),
+            body: JSON.stringify({ bike_id: bikeId, unit_number: unitNumber, serial_or_frame: serial, unit_status: status })
+          });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          document.getElementById("unitNumInput").value = "";
+          document.getElementById("unitSerialInput").value = "";
+          showToast("Номер добавлен: " + unitNumber);
+          onParkBikeChange();
+        } catch (e) {
+          showToast("Ошибка (выполните SQL v9): " + e.message);
+        }
+      };
+
+      window.updateBikeUnit = async function (id, field, value) {
+        try {
+          const res = await fetch(sbUrl("bike_units?id=eq." + id), {
+            method: "PATCH",
+            headers: sbHeaders({ "Content-Type": "application/json", "Prefer": "return=minimal" }),
+            body: JSON.stringify({ [field]: value })
+          });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          showToast("Обновлено");
+        } catch (e) {
+          showToast("Ошибка: " + e.message);
+        }
+      };
+
+      window.deleteBikeUnit = async function (id) {
+        if (!confirm("Удалить номерной велосипед из парка?")) return;
+        await fetch(sbUrl("bike_units?id=eq." + id), { method: "DELETE", headers: sbHeaders() });
+        onParkBikeChange();
+      };
+
+      window.addMaintenanceRecord = async function () {
+        const bikeId = document.getElementById("parkBikeSelect").value;
+        const date = document.getElementById("maintDateInput").value || new Date().toISOString().slice(0, 10);
+        const unitRaw = document.getElementById("maintUnitSelect").value;
+        const work = document.getElementById("maintWorkInput").value.trim();
+        const cost = Number(document.getElementById("maintCostInput").value || 0);
+        const notes = document.getElementById("maintNotesInput").value.trim();
+        if (!bikeId || !work) { showToast("Укажите вид работы / ТО"); return; }
+
+        let unitId = null, unitNumber = "";
+        if (unitRaw) {
+          const parts = unitRaw.split("|");
+          unitId = Number(parts[0]) || null;
+          unitNumber = parts[1] || "";
+        }
+
+        try {
+          const res = await fetch(sbUrl("bike_maintenance"), {
+            method: "POST",
+            headers: sbHeaders({ "Content-Type": "application/json", "Prefer": "return=minimal" }),
+            body: JSON.stringify({ bike_id: bikeId, unit_id: unitId, unit_number: unitNumber, service_date: date, work_type: work, cost, notes })
+          });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          document.getElementById("maintWorkInput").value = "";
+          document.getElementById("maintCostInput").value = "";
+          document.getElementById("maintNotesInput").value = "";
+          showToast("Запись ТО сохранена");
+          onParkBikeChange();
+        } catch (e) {
+          showToast("Ошибка (выполните SQL v9): " + e.message);
+        }
+      };
+
+      window.deleteMaintenanceRecord = async function (id) {
+        if (!confirm("Удалить запись ТО?")) return;
+        await fetch(sbUrl("bike_maintenance?id=eq." + id), { method: "DELETE", headers: sbHeaders() });
+        onParkBikeChange();
+      };
+
       // --- SERVICE WORKER ---
       if ("serviceWorker" in navigator) {
         window.addEventListener("load", () => {
-          navigator.serviceWorker.register("sw.js?v=8").catch(() => {});
+          navigator.serviceWorker.register("sw.js?v=9").catch(() => {});
         });
       }
 
