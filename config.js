@@ -1,6 +1,6 @@
 /**
  * ============================================================
- * НАСТРОЙКИ «СМАРТ СЕРВИС» (config.js)
+ * НАСТРОЙКИ «СМАРТ СЕРВИС» (config.js) — Версия 8
  * ============================================================
  */
 
@@ -8,14 +8,19 @@ window.APP_CONFIG = {
   // --- 0. ПОДКЛЮЧЕНИЕ БАЗЫ SUPABASE ---
   supabaseUrl: "https://ckisdxccbqzkayqldbba.supabase.co",
   supabaseAnonKey: "sb_publishable_72j5vBsqqHiCzQa2huyTNw_V18BbMF8",
-  adminPin: "1234", // ПИН-код для входа в админ-панель (5 нажатий на логотип SS)
+  adminPin: "1234", // ПИН-код админ-панели (кнопка «Админ» или 5 нажатий на логотип SS)
 
-  // --- 1. БРЕНД И ВАЛЮТА ---
+  // --- 0.1. УВЕДОМЛЕНИЯ В TELEGRAM ---
+  telegramBotToken: "9240098898:AAEX-BJKHGk2ipQVf2B0cM-a3CzDVqmmdgY",
+  telegramChatId: "9204223995",
+
+  // --- 1. БРЕНД, ВАЛЮТА И СКИДКА ПРИЛОЖЕНИЯ ---
   shopName: "Смарт Сервис",
   shopTagline: "Аренда и ремонт электротранспорта",
   city: "Краснодар",
   currency: "₽",
   currencyPosition: "after",
+  appDiscountPercent: 5, // Скидка 5% для зарегистрированных клиентов в приложении
 
   // --- 2. КОНТАКТЫ ---
   phoneDisplay: "+7 (989) 212-12-47",
@@ -49,11 +54,12 @@ window.APP_CONFIG = {
     "Аренда без залога — оформление по паспорту и договору.",
     "Минимальный срок аренды — 1 неделя (посуточно не сдаём).",
     "При аренде от 2 недель и дольше действует скидка.",
+    "Клиентам с аккаунтом в приложении — дополнительная скидка 5%.",
     "Замок, держатель телефона, багажник под термокороб и зарядка входят в стоимость.",
     "Техническое обслуживание и поддержка в мастерской на ул. Краеведа Соловьёва, 6к4."
   ],
 
-  // --- 7. КАТАЛОГ ЭЛЕКТРОВЕЛОСИПЕДОВ (ЦЕНЫ ЗА 1 НЕДЕЛЮ, БЕЗ ЗАЛОГА) ---
+  // --- 7. СТАРТОВЫЙ КАТАЛОГ (СИНХРОНИЗИРУЕТСЯ С ТАБЛИЦЕЙ bikes В SUPABASE) ---
   bikes: [
     {
       id: "maikaolin-h10",
@@ -61,6 +67,7 @@ window.APP_CONFIG = {
       category: "60V / Дальний ход",
       priceCashWeek: 4200,
       priceCardWeek: 4500,
+      stockCount: 2,
       available: true,
       silhouette: "monster",
       image: "",
@@ -73,6 +80,7 @@ window.APP_CONFIG = {
       category: "LiFePO4 / Надёжный",
       priceCashWeek: 3000,
       priceCardWeek: 3500,
+      stockCount: 3,
       available: true,
       silhouette: "courier",
       image: "",
@@ -85,6 +93,7 @@ window.APP_CONFIG = {
       category: "Флагман / Топ продаж",
       priceCashWeek: 3500,
       priceCardWeek: 4000,
+      stockCount: 2,
       available: true,
       silhouette: "monster",
       image: "",
@@ -97,6 +106,7 @@ window.APP_CONFIG = {
       category: "Базовый / Лёгкий",
       priceCashWeek: 2500,
       priceCardWeek: 2800,
+      stockCount: 2,
       available: true,
       silhouette: "courier",
       image: "",
@@ -109,6 +119,7 @@ window.APP_CONFIG = {
       category: "Премиум / Для работы",
       priceCashWeek: 3700,
       priceCardWeek: 4200,
+      stockCount: 1,
       available: true,
       silhouette: "monster",
       image: "",
@@ -121,6 +132,7 @@ window.APP_CONFIG = {
       category: "Спецзаказ / Большой ход",
       priceCashWeek: 4000,
       priceCardWeek: 4500,
+      stockCount: 1,
       available: true,
       silhouette: "monster",
       image: "",

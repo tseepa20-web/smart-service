@@ -1,4 +1,4 @@
-const CACHE_NAME = "smart-service-v6";
+const CACHE_NAME = "smart-service-v8";
 const ASSETS = [
   "./",
   "./index.html",
