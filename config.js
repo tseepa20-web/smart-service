@@ -8,8 +8,8 @@
 
 window.APP_CONFIG = {
   // --- 0. ПОДКЛЮЧЕНИЕ БАЗЫ SUPABASE (ЗАПОЛНИТЕ 2 СТРОКИ НИЖЕ) ---
-  supabaseUrl: "",      // Например: "https://abcdefghijklm.supabase.co"
-  supabaseAnonKey: "",  // Ваш Publishable / anon public ключ из Settings -> API
+  supabaseUrl: "sb_secret_Y-gN5MY6HozFT2zKxhcooQ_XwfobZpj",      // 
+  supabaseAnonKey: "sb_publishable_72j5vBsqqHiCzQa2huyTNw_V18BbMF8",  // Ваш Publishable / anon public ключ из Settings -> API
 
   // --- 1. БРЕНД И ВАЛЮТА ---
   shopName: "Смарт Сервис",
