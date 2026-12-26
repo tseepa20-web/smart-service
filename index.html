@@ -1122,7 +1122,7 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="config.js?v=5"></script>
+  <script src="config.js?v=6"></script>
   <script>
     (function () {
       const CFG = window.APP_CONFIG || {};
@@ -1146,6 +1146,16 @@
         el.classList.add("show");
         clearTimeout(el._t);
         el._t = setTimeout(() => el.classList.remove("show"), 3200);
+      }
+
+      function buildSupabaseHeaders(extra) {
+        const key = String(CFG.supabaseAnonKey || "").trim();
+        const headers = Object.assign({ "apikey": key }, extra || {});
+        // Заголовок Authorization: Bearer нужен только для старых JWT-ключей (eyJ...)
+        if (key.startsWith("eyJ")) {
+          headers["Authorization"] = "Bearer " + key;
+        }
+        return headers;
       }
 
       function bikeSvg(type) {
@@ -1200,7 +1210,6 @@
         document.getElementById("addrSub").textContent = (CFG.city || "Краснодар") + " • " + (CFG.workingHours || "Ежедневно с 10:00 до 18:00");
         document.getElementById("addrMapBtn").href = CFG.mapUrl || "#";
 
-        // Included kit & rules
         const kitHtml = (CFG.includedKit || []).map(item => `<li><span class="kit-check">✓</span><span>${item}</span></li>`).join("");
         const rulesHtml = (CFG.rules || []).map((r, i) => `<li><span class="rule-num">${i + 1}.</span><span>${r}</span></li>`).join("");
         document.getElementById("includedKitList").innerHTML = kitHtml;
@@ -1209,7 +1218,6 @@
         document.getElementById("modalRulesList").innerHTML = rulesHtml;
         document.getElementById("cntKitList").innerHTML = kitHtml;
 
-        // Contacts tab
         document.getElementById("cntShopName").textContent = CFG.shopName || "Смарт Сервис";
         document.getElementById("cntAddress").textContent = CFG.fullAddress || CFG.address || "";
         document.getElementById("cntHours").textContent = CFG.workingHours || "";
@@ -1397,12 +1405,10 @@
           const url = CFG.supabaseUrl.replace(/\/+$/, "") + "/rest/v1/orders";
           const res = await fetch(url, {
             method: "POST",
-            headers: {
+            headers: buildSupabaseHeaders({
               "Content-Type": "application/json",
-              "apikey": CFG.supabaseAnonKey,
-              "Authorization": "Bearer " + CFG.supabaseAnonKey,
               "Prefer": "return=minimal"
-            },
+            }),
             body: JSON.stringify({
               type: order.type,
               title: order.title,
@@ -1561,12 +1567,12 @@
         try {
           const url = CFG.supabaseUrl.replace(/\/+$/, "") + "/rest/v1/orders?select=*&order=created_at.desc&limit=50";
           const res = await fetch(url, {
-            headers: {
-              "apikey": CFG.supabaseAnonKey,
-              "Authorization": "Bearer " + CFG.supabaseAnonKey
-            }
+            headers: buildSupabaseHeaders()
           });
-          if (!res.ok) throw new Error("HTTP " + res.status);
+          if (!res.ok) {
+            const errText = await res.text().catch(() => "");
+            throw new Error("HTTP " + res.status + (errText ? ": " + errText.slice(0, 120) : ""));
+          }
           const rows = await res.json();
           statusEl.textContent = "Загружено из Supabase: " + rows.length;
           if (!rows.length) {
@@ -1588,7 +1594,7 @@
             </div>
           `).join("");
         } catch (err) {
-          statusEl.textContent = "Ошибка Supabase (проверьте таблицу orders и RLS)";
+          statusEl.textContent = "Ошибка Supabase";
           box.innerHTML = `<div class="empty-state">Не удалось загрузить заявки из базы (${err.message}). Локальные заявки видны во вкладке «Заявки».</div>`;
         }
       };
@@ -1596,7 +1602,7 @@
       // --- SERVICE WORKER ---
       if ("serviceWorker" in navigator) {
         window.addEventListener("load", () => {
-          navigator.serviceWorker.register("sw.js?v=5").catch(() => {});
+          navigator.serviceWorker.register("sw.js?v=6").catch(() => {});
         });
       }
 
