@@ -8,7 +8,7 @@ window.APP_CONFIG = {
   // --- 0. ПОДКЛЮЧЕНИЕ БАЗЫ SUPABASE ---
   supabaseUrl: "https://ckisdxccbqzkayqldbba.supabase.co",
   supabaseAnonKey: "sb_publishable_72j5vBsqqHiCzQa2huyTnW_V18BMf8",
-  adminPin: "1234", // ПИН-код для входа в админ-панель (5 нажатий на логотип SS)
+  adminPin: "3002", // ПИН-код для входа в админ-панель (5 нажатий на логотип SS)
 
   // --- 1. БРЕНД И ВАЛЮТА ---
   shopName: "Смарт Сервис",
