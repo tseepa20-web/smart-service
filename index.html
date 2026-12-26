@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>Смарт Сервис — Аренда и ремонт электробайков</title>
-  <meta name="description" content="Аренда электровелосипедов, ремонт электровелосипедов и электросамокатов в Краснодаре на ул. Краеведа Соловьёва, 6к4.">
+  <title>Смарт Сервис — Аренда и ремонт электровелосипедов</title>
+  <meta name="description" content="Понедельная аренда электровелосипедов без залога, ремонт электровелосипедов и электросамокатов в Краснодаре на ул. Краеведа Соловьёва, 6к4.">
 
   <!-- PWA Manifest & Android Theme -->
   <link rel="manifest" href="./manifest.json">
@@ -247,7 +247,47 @@
       cursor: pointer;
     }
 
-    /* Search & Chips */
+    /* Benefits Strip (No Deposit + Free Kit + Weekly Discount) */
+    .benefits-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+
+    .benefits-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .benefit-pill {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #E5E7EB;
+    }
+
+    .benefit-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--red);
+      flex-shrink: 0;
+    }
+
+    .benefit-dot.green {
+      background: var(--green);
+    }
+
+    /* Search */
     .search-box {
       position: relative;
       margin-bottom: 12px;
@@ -280,63 +320,6 @@
       height: 18px;
     }
 
-    .chips {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 14px;
-      scrollbar-width: none;
-    }
-
-    .chips::-webkit-scrollbar {
-      display: none;
-    }
-
-    .chip {
-      flex-shrink: 0;
-      background: var(--surface);
-      color: var(--text-muted);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 8px 14px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-
-    .chip.active {
-      background: var(--red);
-      color: #FFFFFF;
-      border-color: var(--red);
-    }
-
-    /* Promo Strip */
-    .promo-strip {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin-bottom: 16px;
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    .promo-badge {
-      background: var(--red-soft);
-      color: var(--red);
-      font-weight: 800;
-      font-size: 11px;
-      text-transform: uppercase;
-      padding: 4px 8px;
-      border-radius: 7px;
-      white-space: nowrap;
-    }
-
     /* Bike Cards */
     .bike-grid {
       display: grid;
@@ -357,7 +340,7 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.15s, border-color 0.2s;
+      transition: transform 0.15s;
     }
 
     .bike-card:active {
@@ -366,7 +349,7 @@
 
     .bike-media {
       position: relative;
-      height: 158px;
+      height: 152px;
       background: radial-gradient(circle at 50% 45%, #272A30 0%, #141517 100%);
       display: flex;
       align-items: center;
@@ -412,14 +395,15 @@
       border: 1px solid rgba(225, 29, 46, 0.45);
     }
 
-    .year-pill {
-      font-size: 11px;
-      font-weight: 700;
+    .nodep-pill {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
       padding: 4px 8px;
       border-radius: 8px;
-      background: rgba(20, 21, 23, 0.8);
-      color: var(--text-muted);
-      border: 1px solid var(--border);
+      background: rgba(20, 21, 23, 0.85);
+      color: #FFFFFF;
+      border: 1px solid var(--border-strong);
     }
 
     .bike-body {
@@ -439,10 +423,10 @@
     }
 
     .bike-name {
-      font-size: 16px;
-      font-weight: 800;
+      font-size: 17px;
+      font-weight: 900;
       margin: 0 0 9px;
-      line-height: 1.3;
+      line-height: 1.25;
     }
 
     .spec-list {
@@ -483,9 +467,10 @@
       color: var(--text-muted);
     }
 
-    .price-deposit {
+    .price-alt {
       font-size: 11px;
       color: var(--text-muted);
+      margin-top: 1px;
     }
 
     .btn-primary {
@@ -515,6 +500,43 @@
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
+    }
+
+    /* Free Kit Box inside Catalog & Modal */
+    .kit-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-top: 16px;
+    }
+
+    .kit-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #4ADE80;
+      margin-bottom: 8px;
+    }
+
+    .kit-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 10px;
+      font-size: 12px;
+      color: #E5E7EB;
+    }
+
+    .kit-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .kit-check {
+      color: #4ADE80;
+      font-weight: 900;
     }
 
     /* Sections / Tabs */
@@ -620,7 +642,7 @@
 
     .discount-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 8px;
     }
 
@@ -746,7 +768,7 @@
       border-top: 1px solid var(--border);
     }
 
-    /* Bottom Navigation (4 tabs) */
+    /* Bottom Navigation */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -887,11 +909,46 @@
       margin: 0 0 14px;
     }
 
-    .form-grid {
+    /* Segmented Controls (Weeks & Payment Method) */
+    .seg-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 14px;
+    }
+
+    .seg-row.cols-4 {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .seg-row.cols-2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .seg-btn {
+      background: var(--bg);
+      color: var(--text-muted);
+      border: 1px solid var(--border-strong);
+      border-radius: 11px;
+      padding: 10px 6px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+    }
+
+    .seg-btn small {
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+      opacity: 0.85;
+      margin-top: 2px;
+    }
+
+    .seg-btn.active {
+      background: var(--red);
+      color: #FFFFFF;
+      border-color: var(--red);
     }
 
     .field {
@@ -936,59 +993,6 @@
       display: none;
     }
 
-    .addon-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .addon-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      cursor: pointer;
-    }
-
-    .addon-item.checked {
-      border-color: var(--red);
-      background: rgba(225, 29, 46, 0.1);
-    }
-
-    .addon-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .addon-left input {
-      width: 18px;
-      height: 18px;
-      accent-color: var(--red);
-    }
-
-    .addon-name {
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .addon-desc {
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    .addon-price {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--red);
-      white-space: nowrap;
-    }
-
     .summary-box {
       background: var(--bg);
       border: 1px solid var(--border-strong);
@@ -1022,7 +1026,8 @@
 
     .sum-note {
       font-size: 11px;
-      color: var(--text-muted);
+      color: #4ADE80;
+      font-weight: 600;
     }
 
     .agree-row {
@@ -1106,7 +1111,7 @@
       <div class="brand">
         <img class="brand-logo" src="./icon-192.png" alt="Смарт Сервис SS">
         <div class="brand-text">
-          <h1 class="brand-title" id="shopTitle">СМАРТ <span>СЕРВИС</span></h1>
+          <h1 class="brand-title">СМАРТ <span>СЕРВИС</span></h1>
           <p class="brand-sub" id="shopTagline">Аренда и ремонт электротранспорта</p>
         </div>
       </div>
@@ -1128,7 +1133,7 @@
     <div class="install-banner" id="installBanner">
       <div class="install-text">
         <strong>Установите «Смарт Сервис»</strong>
-        Аренда байков и запись на ремонт в 1 нажатие с экрана телефона.
+        Аренда электробайков и запись на ремонт в 1 нажатие.
       </div>
       <div class="install-actions">
         <button class="btn-install" id="btnInstallApp" type="button">Установить</button>
@@ -1138,28 +1143,33 @@
 
     <!-- TAB 1: RENTAL CATALOG -->
     <section class="tab-section active" id="tab-catalog">
+      <div class="benefits-row">
+        <div class="benefit-pill"><span class="benefit-dot green"></span>Без залога</div>
+        <div class="benefit-pill"><span class="benefit-dot"></span>Аренда от 1 недели</div>
+        <div class="benefit-pill"><span class="benefit-dot green"></span>Скидка от 2 недель</div>
+      </div>
+
       <div class="search-box">
         <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <circle cx="11" cy="11" r="8"></circle>
           <path d="m21 21-4.35-4.35"></path>
         </svg>
-        <input type="text" id="searchInput" placeholder="Поиск (Колхозник, Monster, 2 АКБ...)">
-      </div>
-
-      <div class="chips" id="categoryChips"></div>
-
-      <div class="promo-strip">
-        <span class="promo-badge">Тарифы</span>
-        <span id="promoText">Скидки при аренде от 7 дней</span>
+        <input type="text" id="searchInput" placeholder="Поиск (Maikaolin, Minako, Wenbox...)">
       </div>
 
       <div class="bike-grid" id="bikeGrid"></div>
+
+      <!-- Free Kit Included Card -->
+      <div class="kit-box">
+        <div class="kit-title">Бесплатно входит в стоимость аренды</div>
+        <div class="kit-grid" id="catalogKitGrid"></div>
+      </div>
     </section>
 
     <!-- TAB 2: REPAIR WORKSHOP -->
     <section class="tab-section" id="tab-repair">
       <h2 class="section-title">Ремонт и ТО</h2>
-      <p class="section-sub">Обслуживаем электровелосипеды и электросамокаты в мастерской на ул. Краеведа Соловьёва, 6к4.</p>
+      <p class="section-sub">Мастерская электровелосипедов и электросамокатов на ул. Краеведа Соловьёва, 6к4, 1 этаж.</p>
       <div class="repair-list" id="repairList"></div>
       <button class="btn-primary" id="openCustomRepairBtn" type="button" style="width:100%; padding:14px; font-size:14px;">
         Записаться на ремонт / диагностику
@@ -1177,7 +1187,7 @@
       <h2 class="section-title">Условия и контакты</h2>
 
       <div class="info-card">
-        <h3>Скидки на длительную аренду</h3>
+        <h3>Скидки при аренде от 2 недель</h3>
         <div class="discount-grid" id="infoDiscounts"></div>
       </div>
 
@@ -1241,7 +1251,7 @@
     </div>
   </nav>
 
-  <!-- MODAL 1: E-BIKE RENTAL BOOKING -->
+  <!-- MODAL 1: WEEKLY E-BIKE RENTAL BOOKING -->
   <div class="modal-backdrop" id="bookingModal" role="dialog" aria-modal="true">
     <div class="modal-sheet">
       <div class="modal-header">
@@ -1251,25 +1261,37 @@
 
       <div class="modal-content">
         <div class="busy-warning" id="modalBusyWarning" style="display: none;">
-          Эта модель сейчас в аренде. Оставьте заявку — сообщим ближайшее время освобождения или подберём свободный электровелосипед.
+          Эта модель сейчас занята. Оставьте заявку — сообщим, когда освободится, или предложим свободный байк.
         </div>
 
         <p class="modal-desc" id="modalBikeDesc"></p>
 
-        <div class="form-grid">
-          <div class="field" style="margin-bottom:0;">
-            <label for="startDate">Дата получения</label>
-            <input type="date" id="startDate">
-          </div>
-          <div class="field" style="margin-bottom:0;">
-            <label for="endDate">Дата возврата</label>
-            <input type="date" id="endDate">
+        <div class="field">
+          <label>Срок аренды (понедельно)</label>
+          <div class="seg-row cols-4" id="weeksSelector">
+            <button class="seg-btn active" data-weeks="1" type="button">1 нед.<small>7 дней</small></button>
+            <button class="seg-btn" data-weeks="2" type="button">2 нед.<small>скидка</small></button>
+            <button class="seg-btn" data-weeks="3" type="button">3 нед.<small>скидка</small></button>
+            <button class="seg-btn" data-weeks="4" type="button">4 нед.<small>макс.</small></button>
           </div>
         </div>
 
         <div class="field">
-          <label>Комплектация и опции</label>
-          <div class="addon-list" id="modalAddons"></div>
+          <label>Способ оплаты</label>
+          <div class="seg-row cols-2" id="paymentSelector">
+            <button class="seg-btn active" data-pay="cash" type="button" id="payCashBtn">Наличные<small id="payCashSub"></small></button>
+            <button class="seg-btn" data-pay="card" type="button" id="payCardBtn">Безнал<small id="payCardSub"></small></button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="startDate">Дата получения байка</label>
+          <input type="date" id="startDate">
+        </div>
+
+        <div class="kit-box" style="margin-top:0; margin-bottom:14px; background: var(--bg);">
+          <div class="kit-title">В комплекте бесплатно</div>
+          <div class="kit-grid" id="modalKitGrid"></div>
         </div>
 
         <div class="summary-box" id="priceSummary"></div>
@@ -1331,8 +1353,8 @@
         </div>
 
         <div class="field">
-          <label for="repairProblem">Что случилось / модель транспорта</label>
-          <textarea id="repairProblem" rows="2" placeholder="Например: Kugoo V3 Pro, пробил заднее колесо / не заряжается АКБ"></textarea>
+          <label for="repairProblem">Модель и описание проблемы</label>
+          <textarea id="repairProblem" rows="2" placeholder="Например: Minako, пробил заднее мотор-колесо / нужна диагностика"></textarea>
         </div>
 
         <div class="field">
@@ -1368,13 +1390,13 @@
       'use strict';
 
       const CFG = window.APP_CONFIG;
-      const STORAGE_ORDERS_KEY = 'smart_service_orders_v2';
-      const STORAGE_USER_KEY = 'smart_service_user_v2';
+      const STORAGE_ORDERS_KEY = 'smart_service_orders_v3';
+      const STORAGE_USER_KEY = 'smart_service_user_v3';
 
-      let activeCategory = 'Все';
       let searchQuery = '';
       let selectedBike = null;
-      let selectedAddons = new Set();
+      let selectedWeeks = 1;
+      let selectedPayment = 'cash'; // 'cash' | 'card'
       let deferredInstallPrompt = null;
 
       function esc(str) {
@@ -1390,6 +1412,12 @@
         return CFG.currencyPosition === 'before'
           ? `${CFG.currency}${formatted}`
           : `${formatted} ${CFG.currency}`;
+      }
+
+      function pluralWeeks(n) {
+        if (n === 1) return '1 неделя';
+        if (n >= 2 && n <= 4) return `${n} недели`;
+        return `${n} недель`;
       }
 
       let toastTimer = null;
@@ -1415,14 +1443,6 @@
         return toLocalISODate(d);
       }
 
-      function diffDays(startIso, endIso) {
-        const s = startIso.split('-').map(Number);
-        const e = endIso.split('-').map(Number);
-        const d1 = Date.UTC(s[0], s[1] - 1, s[2]);
-        const d2 = Date.UTC(e[0], e[1] - 1, e[2]);
-        return Math.max(1, Math.round((d2 - d1) / 86400000));
-      }
-
       function formatRuDate(iso) {
         const [y, m, d] = iso.split('-');
         return `${d}.${m}.${y}`;
@@ -1441,29 +1461,29 @@
           : `https://wa.me/${num}`;
       }
 
-      // Branded dark/red/white vector silhouettes of electric bicycles (works 100% offline!)
       function getBikeSvg(silhouette) {
         const red = '#E11D2E';
         if (silhouette === 'fatbike') {
           return `
-            <svg viewBox="0 0 280 140" width="228" height="114" fill="none">
+            <svg viewBox="0 0 280 140" width="224" height="112" fill="none">
               <ellipse cx="140" cy="122" rx="102" ry="9" fill="rgba(0,0,0,0.5)"/>
-              <circle cx="72" cy="92" r="26" stroke="#FFFFFF" stroke-width="9"/>
+              <circle cx="72" cy="92" r="25" stroke="#FFFFFF" stroke-width="9"/>
               <circle cx="72" cy="92" r="7" fill="${red}"/>
-              <circle cx="208" cy="92" r="26" stroke="#FFFFFF" stroke-width="9"/>
+              <circle cx="208" cy="92" r="25" stroke="#FFFFFF" stroke-width="9"/>
               <circle cx="208" cy="92" r="7" fill="${red}"/>
-              <path d="M72 92 L124 54 L182 46 L208 92" stroke="#D4D7DD" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M72 92 L134 92 L176 52" stroke="${red}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-              <rect x="132" y="62" width="38" height="15" rx="4" transform="rotate(-34 132 62)" fill="#25282E" stroke="${red}" stroke-width="2"/>
-              <path d="M104 46 L138 46" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+              <rect x="44" y="53" width="52" height="9" rx="3" fill="#9FA5B0"/>
+              <path d="M72 92 L126 92 L180 46 L208 92" stroke="#D4D7DD" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="114" y="60" width="20" height="30" rx="4" fill="${red}"/>
+              <rect x="138" y="66" width="20" height="24" rx="4" fill="#25282E" stroke="${red}" stroke-width="2.5"/>
+              <path d="M98 52 L140 52" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
               <path d="M170 30 L194 28" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
               <path d="M180 30 L184 48" stroke="#D4D7DD" stroke-width="5" stroke-linecap="round"/>
-              <path d="M148 64 L142 73 L150 73 L144 82" stroke="${red}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="196" cy="52" r="5" fill="${red}"/>
             </svg>`;
         }
         if (silhouette === 'monster') {
           return `
-            <svg viewBox="0 0 280 140" width="228" height="114" fill="none">
+            <svg viewBox="0 0 280 140" width="224" height="112" fill="none">
               <ellipse cx="140" cy="122" rx="104" ry="9" fill="rgba(0,0,0,0.5)"/>
               <circle cx="72" cy="94" r="24" stroke="#FFFFFF" stroke-width="8"/>
               <circle cx="72" cy="94" r="8" fill="${red}"/>
@@ -1471,34 +1491,16 @@
               <circle cx="206" cy="94" r="8" fill="${red}"/>
               <rect x="44" y="54" width="52" height="10" rx="3" fill="#9FA5B0"/>
               <path d="M72 94 L126 94 L180 44 L206 94" stroke="#D4D7DD" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-              <rect x="114" y="60" width="20" height="32" rx="4" fill="${red}"/>
-              <rect x="138" y="66" width="20" height="26" rx="4" fill="#25282E" stroke="${red}" stroke-width="2.5"/>
+              <rect x="116" y="56" width="28" height="36" rx="5" fill="${red}"/>
+              <path d="M130 64 L125 74 L132 74 L127 84" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
               <path d="M98 54 L142 54" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
               <path d="M170 30 L190 30" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
               <path d="M178 30 L182 48" stroke="#D4D7DD" stroke-width="5" stroke-linecap="round"/>
               <circle cx="195" cy="52" r="5" fill="${red}"/>
             </svg>`;
         }
-        if (silhouette === 'city') {
-          return `
-            <svg viewBox="0 0 280 140" width="228" height="114" fill="none">
-              <ellipse cx="140" cy="122" rx="96" ry="9" fill="rgba(0,0,0,0.5)"/>
-              <circle cx="78" cy="96" r="21" stroke="#FFFFFF" stroke-width="6"/>
-              <circle cx="78" cy="96" r="6" fill="${red}"/>
-              <circle cx="202" cy="96" r="21" stroke="#FFFFFF" stroke-width="6"/>
-              <circle cx="202" cy="96" r="6" fill="${red}"/>
-              <path d="M78 96 L128 96 L178 58 L202 96" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M126 96 L118 52" stroke="#D4D7DD" stroke-width="6" stroke-linecap="round"/>
-              <path d="M128 84 L170 62" stroke="${red}" stroke-width="10" stroke-linecap="round"/>
-              <path d="M104 48 L130 48" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
-              <path d="M168 34 L188 34" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
-              <path d="M176 34 L180 60" stroke="#D4D7DD" stroke-width="5" stroke-linecap="round"/>
-              <circle cx="192" cy="58" r="4" fill="${red}"/>
-            </svg>`;
-        }
-        // Default courier "Колхозник" e-bike with rear rack & front basket
         return `
-          <svg viewBox="0 0 280 140" width="228" height="114" fill="none">
+          <svg viewBox="0 0 280 140" width="224" height="112" fill="none">
             <ellipse cx="140" cy="122" rx="102" ry="9" fill="rgba(0,0,0,0.5)"/>
             <circle cx="74" cy="95" r="22" stroke="#FFFFFF" stroke-width="7"/>
             <circle cx="74" cy="95" r="7" fill="${red}"/>
@@ -1515,6 +1517,12 @@
           </svg>`;
       }
 
+      function renderKitInto(elId) {
+        document.getElementById(elId).innerHTML = CFG.includedKit
+          .map(item => `<div class="kit-item"><span class="kit-check">✓</span><span>${esc(item)}</span></div>`)
+          .join('');
+      }
+
       function initStaticContent() {
         document.title = `${CFG.shopName} — ${CFG.shopTagline}`;
         document.getElementById('shopTagline').textContent = CFG.shopTagline;
@@ -1524,16 +1532,14 @@
         document.getElementById('topHours').textContent = `${CFG.city} • ${CFG.workingHours}`;
         document.getElementById('topMapLink').href = CFG.mapUrl;
 
-        const sortedAsc = [...CFG.discounts].sort((a, b) => a.minDays - b.minDays);
-        if (sortedAsc.length > 0) {
-          document.getElementById('promoText').textContent =
-            sortedAsc.map(d => `от ${d.minDays} дн. −${d.percent}%`).join(' • ');
-        }
+        renderKitInto('catalogKitGrid');
+        renderKitInto('modalKitGrid');
 
+        const sortedAsc = [...CFG.discounts].sort((a, b) => a.minWeeks - b.minWeeks);
         document.getElementById('infoDiscounts').innerHTML = sortedAsc.map(d => `
           <div class="discount-item">
             <div class="discount-pct">−${d.percent}%</div>
-            <div class="discount-days">от ${d.minDays} сут.</div>
+            <div class="discount-days">от ${d.minWeeks} нед.</div>
           </div>
         `).join('');
 
@@ -1557,41 +1563,19 @@
         }
       }
 
-      function renderChips() {
-        const categories = ['Все', 'Свободные', ...new Set(CFG.bikes.map(b => b.category))];
-        const wrap = document.getElementById('categoryChips');
-        wrap.innerHTML = categories.map(cat => `
-          <button class="chip ${cat === activeCategory ? 'active' : ''}" data-cat="${esc(cat)}" type="button">
-            ${esc(cat)}
-          </button>
-        `).join('');
-
-        wrap.querySelectorAll('.chip').forEach(btn => {
-          btn.addEventListener('click', () => {
-            activeCategory = btn.dataset.cat;
-            renderChips();
-            renderCatalog();
-          });
-        });
-      }
-
       function renderCatalog() {
         const q = searchQuery.trim().toLowerCase();
         const filtered = CFG.bikes.filter(bike => {
-          if (activeCategory === 'Свободные' && !bike.available) return false;
-          if (activeCategory !== 'Все' && activeCategory !== 'Свободные' && bike.category !== activeCategory) return false;
-          if (q) {
-            const hay = `${bike.name} ${bike.category} ${bike.specs.join(' ')} ${bike.description}`.toLowerCase();
-            if (!hay.includes(q)) return false;
-          }
-          return true;
+          if (!q) return true;
+          const hay = `${bike.name} ${bike.category} ${bike.specs.join(' ')} ${bike.description}`.toLowerCase();
+          return hay.includes(q);
         });
 
         const grid = document.getElementById('bikeGrid');
         if (filtered.length === 0) {
           grid.innerHTML = `
             <div class="empty-state" style="grid-column: 1 / -1;">
-              По вашему запросу ничего не найдено.<br>Попробуйте сбросить фильтры.
+              По вашему запросу ничего не найдено.
             </div>`;
           return;
         }
@@ -1605,9 +1589,9 @@
               }
               <div class="bike-badges">
                 <span class="status-pill ${bike.available ? 'free' : 'busy'}">
-                  ${bike.available ? '● Свободен' : '● Занят'}
+                  ${bike.available ? '● В наличии' : '● Занят'}
                 </span>
-                <span class="year-pill">${esc(bike.year)} г.</span>
+                <span class="nodep-pill">Без залога</span>
               </div>
             </div>
             <div class="bike-body">
@@ -1618,8 +1602,8 @@
               </div>
               <div class="bike-footer">
                 <div>
-                  <div class="price-main">${formatPrice(bike.pricePerDay)} <span class="price-unit">/ сут</span></div>
-                  <div class="price-deposit">Залог: ${formatPrice(bike.deposit)}</div>
+                  <div class="price-main">${formatPrice(bike.priceCashWeek)} <span class="price-unit">/ нед (нал)</span></div>
+                  <div class="price-alt">Безнал: ${formatPrice(bike.priceCardWeek)} / нед</div>
                 </div>
                 <button class="${bike.available ? 'btn-primary' : 'btn-secondary'}" data-book="${esc(bike.id)}" type="button">
                   ${bike.available ? 'Арендовать' : 'Уточнить'}
@@ -1663,34 +1647,24 @@
 
       function calculateBooking() {
         const startVal = document.getElementById('startDate').value;
-        const endVal = document.getElementById('endDate').value;
-        const days = diffDays(startVal, endVal);
+        const endVal = addDays(startVal, selectedWeeks * 7);
+        const weekRate = selectedPayment === 'cash' ? selectedBike.priceCashWeek : selectedBike.priceCardWeek;
+        const baseTotal = weekRate * selectedWeeks;
 
-        const baseTotal = selectedBike.pricePerDay * days;
-        const sortedDesc = [...CFG.discounts].sort((a, b) => b.minDays - a.minDays);
-        const discountTier = sortedDesc.find(d => days >= d.minDays) || null;
+        const sortedDesc = [...CFG.discounts].sort((a, b) => b.minWeeks - a.minWeeks);
+        const discountTier = sortedDesc.find(d => selectedWeeks >= d.minWeeks) || null;
         const discountAmount = discountTier ? Math.round(baseTotal * (discountTier.percent / 100)) : 0;
-
-        let addonsTotal = 0;
-        const chosenAddonList = [];
-        CFG.addons.forEach(addon => {
-          if (selectedAddons.has(addon.id)) {
-            const cost = addon.type === 'perDay' ? addon.price * days : addon.price;
-            addonsTotal += cost;
-            chosenAddonList.push({ ...addon, computedCost: cost });
-          }
-        });
 
         return {
           startVal,
           endVal,
-          days,
+          weeks: selectedWeeks,
+          paymentLabel: selectedPayment === 'cash' ? 'Наличные' : 'Безналичный расчёт',
+          weekRate,
           baseTotal,
           discountTier,
           discountAmount,
-          addonsTotal,
-          chosenAddonList,
-          finalTotal: baseTotal - discountAmount + addonsTotal
+          finalTotal: baseTotal - discountAmount
         };
       }
 
@@ -1701,7 +1675,11 @@
 
         let html = `
           <div class="sum-row">
-            <span>Аренда (${calc.days} сут. × ${formatPrice(selectedBike.pricePerDay)})</span>
+            <span>Период</span>
+            <span>${formatRuDate(calc.startVal)} — ${formatRuDate(calc.endVal)}</span>
+          </div>
+          <div class="sum-row">
+            <span>${pluralWeeks(calc.weeks)} × ${formatPrice(calc.weekRate)} (${calc.paymentLabel})</span>
             <span>${formatPrice(calc.baseTotal)}</span>
           </div>
         `;
@@ -1715,23 +1693,12 @@
           `;
         }
 
-        if (calc.addonsTotal > 0) {
-          html += `
-            <div class="sum-row">
-              <span>Доп. опции</span>
-              <span>+${formatPrice(calc.addonsTotal)}</span>
-            </div>
-          `;
-        }
-
         html += `
           <div class="sum-row total">
-            <span>Итого</span>
+            <span>Итого к оплате</span>
             <span>${formatPrice(calc.finalTotal)}</span>
           </div>
-          <div class="sum-note">
-            + возвратный залог ${formatPrice(selectedBike.deposit)} при получении
-          </div>
+          <div class="sum-note">Без залога • Замок, держатель и багажник включены</div>
         `;
 
         box.innerHTML = html;
@@ -1764,49 +1731,27 @@
         selectedBike = CFG.bikes.find(b => b.id === bikeId);
         if (!selectedBike) return;
 
-        selectedAddons = new Set();
+        selectedWeeks = 1;
+        selectedPayment = 'cash';
+
         document.getElementById('modalBikeTitle').textContent = selectedBike.name;
         document.getElementById('modalBikeDesc').textContent = selectedBike.description;
         document.getElementById('modalBusyWarning').style.display = selectedBike.available ? 'none' : 'block';
 
+        document.getElementById('payCashSub').textContent = `${formatPrice(selectedBike.priceCashWeek)} / нед`;
+        document.getElementById('payCardSub').textContent = `${formatPrice(selectedBike.priceCardWeek)} / нед`;
+
+        document.querySelectorAll('#weeksSelector .seg-btn').forEach(b => {
+          b.classList.toggle('active', Number(b.dataset.weeks) === selectedWeeks);
+        });
+        document.querySelectorAll('#paymentSelector .seg-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.pay === selectedPayment);
+        });
+
         const today = toLocalISODate(new Date());
         const startEl = document.getElementById('startDate');
-        const endEl = document.getElementById('endDate');
         startEl.min = today;
         startEl.value = today;
-        endEl.min = addDays(today, 1);
-        endEl.value = addDays(today, 7);
-
-        const addonsWrap = document.getElementById('modalAddons');
-        addonsWrap.innerHTML = CFG.addons.map(a => `
-          <label class="addon-item" data-addon-card="${esc(a.id)}">
-            <div class="addon-left">
-              <input type="checkbox" value="${esc(a.id)}">
-              <div>
-                <div class="addon-name">${esc(a.name)}</div>
-                <div class="addon-desc">${esc(a.desc)}</div>
-              </div>
-            </div>
-            <div class="addon-price">
-              ${a.price === 0 ? 'Бесплатно' : `+${formatPrice(a.price)}${a.type === 'perDay' ? '/сут' : ''}`}
-            </div>
-          </label>
-        `).join('');
-
-        addonsWrap.querySelectorAll('input[type="checkbox"]').forEach(cb => {
-          cb.addEventListener('change', () => {
-            const id = cb.value;
-            const card = addonsWrap.querySelector(`[data-addon-card="${id}"]`);
-            if (cb.checked) {
-              selectedAddons.add(id);
-              card.classList.add('checked');
-            } else {
-              selectedAddons.delete(id);
-              card.classList.remove('checked');
-            }
-            renderPriceSummary();
-          });
-        });
 
         prefillUser('clientName', 'clientContact');
         ['errName', 'errContact', 'errAgree'].forEach(id => {
@@ -1869,19 +1814,19 @@
 
         const lines = [
           `Заявка на аренду #${orderId} (${CFG.shopName})`,
-          `Точка: ${CFG.address}`,
+          `Адрес: ${CFG.address}`,
           `Модель: ${selectedBike.name}`,
-          `Срок: ${formatRuDate(calc.startVal)} — ${formatRuDate(calc.endVal)} (${calc.days} сут.)`
+          `Срок: ${pluralWeeks(calc.weeks)} (${formatRuDate(calc.startVal)} — ${formatRuDate(calc.endVal)})`,
+          `Оплата: ${calc.paymentLabel}`,
+          `Залог: без залога`
         ];
 
-        if (calc.chosenAddonList.length > 0) {
-          lines.push(`Опции: ${calc.chosenAddonList.map(a => a.name).join(', ')}`);
-        }
         if (calc.discountTier) {
           lines.push(`Скидка: ${calc.discountTier.percent}% (−${formatPrice(calc.discountAmount)})`);
         }
 
-        lines.push(`Итого: ${formatPrice(calc.finalTotal)} (+ залог ${formatPrice(selectedBike.deposit)})`);
+        lines.push(`Итого: ${formatPrice(calc.finalTotal)}`);
+        lines.push(`Комплект: ${CFG.includedKit.join(', ')}`);
         lines.push(`Клиент: ${name}`);
         lines.push(`Контакт: ${contact}`);
         if (comment) lines.push(`Комментарий: ${comment}`);
@@ -1893,7 +1838,7 @@
           type: 'Аренда',
           createdAt: new Date().toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }),
           title: selectedBike.name,
-          subtitle: `Период: ${formatRuDate(calc.startVal)} — ${formatRuDate(calc.endVal)} (${calc.days} сут.)`,
+          subtitle: `${pluralWeeks(calc.weeks)} • ${calc.paymentLabel} • ${formatRuDate(calc.startVal)} — ${formatRuDate(calc.endVal)}`,
           totalFormatted: formatPrice(calc.finalTotal),
           message
         });
@@ -2016,7 +1961,6 @@
       }
 
       function bindEvents() {
-        // Bottom Navigation
         document.querySelectorAll('.nav-btn').forEach(btn => {
           btn.addEventListener('click', () => {
             const tab = btn.dataset.tab;
@@ -2026,30 +1970,29 @@
           });
         });
 
-        // Search
         document.getElementById('searchInput').addEventListener('input', (e) => {
           searchQuery = e.target.value;
           renderCatalog();
         });
 
-        // Rental dates
-        document.getElementById('startDate').addEventListener('change', () => {
-          const startEl = document.getElementById('startDate');
-          const endEl = document.getElementById('endDate');
-          const minEnd = addDays(startEl.value, 1);
-          endEl.min = minEnd;
-          if (!endEl.value || endEl.value <= startEl.value) endEl.value = minEnd;
-          renderPriceSummary();
+        document.querySelectorAll('#weeksSelector .seg-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            selectedWeeks = Number(btn.dataset.weeks);
+            document.querySelectorAll('#weeksSelector .seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+            renderPriceSummary();
+          });
         });
 
-        document.getElementById('endDate').addEventListener('change', () => {
-          const startEl = document.getElementById('startDate');
-          const endEl = document.getElementById('endDate');
-          if (endEl.value <= startEl.value) endEl.value = addDays(startEl.value, 1);
-          renderPriceSummary();
+        document.querySelectorAll('#paymentSelector .seg-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            selectedPayment = btn.dataset.pay;
+            document.querySelectorAll('#paymentSelector .seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+            renderPriceSummary();
+          });
         });
 
-        // Close modals
+        document.getElementById('startDate').addEventListener('change', renderPriceSummary);
+
         document.getElementById('closeModalBtn').addEventListener('click', closeBookingModal);
         document.getElementById('bookingModal').addEventListener('click', (e) => {
           if (e.target.id === 'bookingModal') closeBookingModal();
@@ -2061,7 +2004,6 @@
           if (e.target.id === 'repairModal') closeRepairModal();
         });
 
-        // Rental Submit
         document.getElementById('submitWaBtn').addEventListener('click', () => {
           const msg = prepareRentalOrder();
           if (!msg) return;
@@ -2088,7 +2030,6 @@
           });
         });
 
-        // Repair Submit
         document.getElementById('repairWaBtn').addEventListener('click', () => {
           const msg = prepareRepairOrder();
           if (!msg) return;
@@ -2115,7 +2056,6 @@
           });
         });
 
-        // Android Install Banner
         window.addEventListener('beforeinstallprompt', (e) => {
           e.preventDefault();
           deferredInstallPrompt = e;
@@ -2148,7 +2088,6 @@
       }
 
       initStaticContent();
-      renderChips();
       renderCatalog();
       renderRepairTab();
       renderBookings();
